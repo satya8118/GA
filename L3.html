@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lecture 3 — Algebraic Elements: Worked Problems</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{--cy:#22e5ff;--li:#b6ff3b;--gr:#2bd96b;--ye:#ffe94d;--or:#ff9a2e;--pk:#ff5cc8;--card:#0e0e12;--bd:#26262e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:#000;color:#f2f2f2;font:17px/1.65 Georgia,'Times New Roman',serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 70px}
+nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:14px system-ui,sans-serif;margin-bottom:14px}
+nav a{color:var(--cy);text-decoration:none;border:1px solid var(--bd);padding:5px 12px;border-radius:20px}
+nav a:hover{border-color:var(--cy)}
+header{text-align:center;padding:22px 8px 10px}
+.tag{font:13px system-ui,sans-serif;letter-spacing:3px;color:var(--or);text-transform:uppercase}
+h1{font-size:2.1rem;margin:.2em 0;background:linear-gradient(90deg,var(--pk),var(--ye),var(--li),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.sub{color:#aaa;font-style:italic}
+h2{color:var(--ye);border-bottom:1px dashed var(--bd);padding-bottom:6px;margin-top:2.2em;font-size:1.45rem}
+h2 span{color:var(--pk)}
+.card{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--cy);border-radius:10px;padding:12px 16px;margin:14px 0}
+.card.def{border-left-color:var(--li)}.card.thm{border-left-color:var(--or)}.card.q{border-left-color:var(--pk)}
+.lbl{font:700 12px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--cy)}
+.def .lbl{color:var(--li)}.thm .lbl{color:var(--or)}.q .lbl{color:var(--pk)}
+b{color:var(--li)}.c{color:var(--cy)}.y{color:var(--ye)}.o{color:var(--or)}.p{color:var(--pk)}.g{color:var(--gr)}
+button{font:600 14px system-ui,sans-serif;cursor:pointer;border-radius:8px;border:1px solid var(--gr);background:transparent;color:var(--gr);padding:6px 14px;margin:6px 6px 0 0}
+button:hover{background:var(--gr);color:#000}
+.sol{display:none;margin-top:10px;padding:10px 14px;border:1px solid var(--gr);border-radius:8px;background:#04140a;color:#d8ffe6}
+.sol.on{display:block;animation:f .35s}
+@keyframes f{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.hint{border-color:var(--ye);color:var(--ye)}.hint:hover{background:var(--ye)}
+.hintb{display:none;margin-top:8px;color:var(--ye);font-style:italic}.hintb.on{display:block}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;border-color:var(--bd);color:#f2f2f2;font-weight:400;font-family:Georgia,serif;font-size:16px;margin:0}
+.opt:hover{background:#15151c;border-color:var(--cy);color:#f2f2f2}
+.opt.right{border-color:var(--gr);background:#06210f}.opt.wrong{border-color:#ff4d4d;background:#260808}
+.fb{margin-top:8px;font:14px system-ui,sans-serif;min-height:1em}
+.score{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;text-align:right;font:13px system-ui,sans-serif;color:var(--ye);background:#000c;padding:4px 0}
+.bar{height:6px;background:#1a1a20;border-radius:4px;overflow:hidden;margin:2px 0 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--li));transition:width .4s}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.cyclo-table{width:100%;border-collapse:collapse}.cyclo-table th,.cyclo-table td{border:1px solid var(--bd);padding:6px 10px;text-align:left;white-space:nowrap}.cyclo-table caption{color:var(--ye);padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="L2.html">← Lecture 2</a><a href="FE.html">☰ Index</a><a href="L4.html">Lecture 4 →</a></nav>
+<div class="score">Questions opened: <span id="cnt">0</span> · Quiz: <span id="qs">0</span>/4<div class="bar"><i id="pb"></i></div></div>
+
+<header>
+<div class="tag">Seven Lectures on Field Extensions</div>
+<h1>Lecture 3<br>Algebraic Elements: Worked Problems</h1>
+<div class="sub">Worked problems on algebraic elements, field isomorphisms, generators, and cyclotomic polynomials.</div>
+</header>
+
+<h2><span>§1</span> Algebraic elements form a field</h2>
+
+<div class="card q"><span class="lbl">Question 1 — algebraic elements form a field</span>
+Let $\mathbb{F}$ be a field and $\mathbb{K}\supseteq\mathbb{F}$. Show that the set of elements of $\mathbb{K}$ algebraic over $\mathbb{F}$ is a field. <i>(The matrix argument from your notebook page.)</i>
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show solution</button>
+<div class="hintb">Write down the $m\cdot n$ numbers $a^ib^j$. Multiplying any of them by $a$ gives an $\mathbb{F}$-combination of them. Read this as a matrix equation $DC=aC$.</div>
+<div class="sol"><b>Setup.</b> Let $a,b$ satisfy $a_na^n+\dots+a_0=0$ and $b_mb^m+\dots+b_0=0$ with coefficients in $\mathbb{F}$, $a_n,b_m\ne0$.<br>
+<b>Reduction.</b> $-b$ is algebraic: it is a root of $(-1)^mb_mx^m+(-1)^{m-1}b_{m-1}x^{m-1}+\dots+b_0$. If $b\ne0$, then $1/b$ is a root of $b_m+b_{m-1}x+\dots+b_0x^m$ (divide the equation for $b$ by $b^m$). Hence it suffices to show $a+b$ and $ab$ are algebraic, since $a-b=a+(-b)$ and $a/b=a\cdot(1/b)$.<br>
+<b>The table.</b> From the equations, $a^n=-(a_{n-1}a^{n-1}+\dots+a_0)/a_n$ and $b^m=-(b_{m-1}b^{m-1}+\dots+b_0)/b_m$. Consider the $mn$ numbers
+$$\begin{array}{cccc}1&a&\cdots&a^{n-1}\\ b&ab&\cdots&a^{n-1}b\\ \vdots&\vdots&&\vdots\\ b^{m-1}&ab^{m-1}&\cdots&a^{n-1}b^{m-1}\end{array}$$
+listed in any order as $c_1,\dots,c_R$, $R=mn$ (take $c_1=1$). For each $i$, $a\,c_i$ is an $\mathbb{F}$-linear combination of the $c_j$: if $c_i$ is not in the last column, $ac_i$ is the entry to its right; if it is in the last column, $a\cdot a^{n-1}b^k=a^nb^k$ and $a^n$ is replaced by lower powers of $a$. So $ac_i=\sum_jd_{ij}c_j$ with $d_{ij}\in\mathbb{F}$.<br>
+<b>Matrices.</b> With $C=(c_1,\dots,c_R)^T\ne0$ and $D=(d_{ij})$, we get $DC=aC$, i.e. $(D-aI)C=0$ with $C\ne0$, so $\det(D-aI)=0$: $a$ is a root of the characteristic polynomial $\det(D-\lambda I)\in\mathbb{F}[\lambda]$, which is non-zero. Similarly there is $E$ over $\mathbb{F}$ with $bC=EC$.<br>
+<b>Sum.</b> $(D+E)C=aC+bC=(a+b)C$, so $a+b$ is a root of $\det(D+E-\lambda I)\in\mathbb{F}[\lambda]$.<br>
+<b>Product.</b> $(ED)C=E(DC)=E(aC)=a(EC)=a(bC)=abC$ (scalars $a$ commute with matrices over $\mathbb{F}$ acting on $C$ entrywise), so $ab$ is a root of $\det(ED-\lambda I)\in\mathbb{F}[\lambda]$. Both polynomials are monic up to sign, hence non-zero. ∎<br>
+<span class="y">Compare:</span> the proof in Lecture 2 §5 uses finiteness of $\mathbb{F}(a,b)$ instead; this one gives an explicit polynomial.</div></div>
+
+<h2><span>§2</span> Isomorphism, degree and generators</h2>
+<div class="card q"><span class="lbl">Question 2</span>
+Show that $\mathbb{Q}[\sqrt2]$ and $\mathbb{Q}[\sqrt3]$ are not isomorphic.
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show solution</button>
+<div class="hintb">An isomorphism must fix $\mathbb{Q}$. Where can $\sqrt2$ go?</div>
+<div class="sol">Suppose $\phi:\mathbb{Q}[\sqrt2]\to\mathbb{Q}[\sqrt3]$ is a ring isomorphism. Then $\phi(1)=1$, $\phi(2)=\phi(1+1)=2$, and similarly $\phi(n)=n$, $\phi(1/n)=1/n$, so $\phi$ fixes $\mathbb{Q}$. Write $\phi(\sqrt2)=a+b\sqrt3$ ($a,b\in\mathbb{Q}$). Then $2=\phi(2)=\phi(\sqrt2)^2=a^2+3b^2+2ab\sqrt3$, so $ab=0$ and $a^2+3b^2=2$. If $b=0$: $a^2=2$, impossible for rational $a$. If $a=0$: $3b^2=2$, so $(3b)^2=6$, impossible. Contradiction. ∎<br>(Equivalent view: $x^2-2$ has a root in $\mathbb{Q}[\sqrt2]$ but none in $\mathbb{Q}[\sqrt3]$.)</div></div>
+
+<div class="card q"><span class="lbl">Question 3</span>
+Let $\mathbb{E}$ be an extension of $\mathbb{F}$. Show $[\mathbb{E}:\mathbb{F}]=1$ if and only if $\mathbb{E}=\mathbb{F}$.
+<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">(⇐) $\mathbb{F}$ over itself has basis $\{1\}$: degree 1. (⇒) The element $1\ne0$ is linearly independent, and the dimension is $1$, so $\{1\}$ is a basis of $\mathbb{E}$ over $\mathbb{F}$. Hence every $e\in\mathbb{E}$ is $e=\lambda\cdot1=\lambda\in\mathbb{F}$, i.e. $\mathbb{E}\subseteq\mathbb{F}$, and $\mathbb{E}=\mathbb{F}$. ∎ <br>Consequence used below: if $\mathbb{F}\subseteq\mathbb{L}\subseteq\mathbb{E}$ and $[\mathbb{E}:\mathbb{L}]=1$ then $\mathbb{L}=\mathbb{E}$.</div></div>
+
+<div class="card q"><span class="lbl">Question 4</span>
+If $[\mathbb{F}[\alpha]:\mathbb{F}]=3$, show $\mathbb{F}[\alpha]=\mathbb{F}[\alpha^2]$.
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show solution</button>
+<div class="hintb">Tower $\mathbb{F}\subseteq\mathbb{F}[\alpha^2]\subseteq\mathbb{F}[\alpha]$. What degrees are possible for $[\mathbb{F}[\alpha^2]:\mathbb{F}]$?</div>
+<div class="sol">Clearly $\mathbb{F}\subseteq\mathbb{F}[\alpha^2]\subseteq\mathbb{F}[\alpha]$. By the Tower Law $3=[\mathbb{F}[\alpha]:\mathbb{F}[\alpha^2]]\cdot[\mathbb{F}[\alpha^2]:\mathbb{F}]$, so $[\mathbb{F}[\alpha^2]:\mathbb{F}]\in\{1,3\}$. If it were $1$, then $\alpha^2=c\in\mathbb{F}$ (Question 3), so $\alpha$ is a root of $x^2-c$, and its minimal polynomial has degree $\le2$, contradicting degree $3$. So $[\mathbb{F}[\alpha^2]:\mathbb{F}]=3$ and $[\mathbb{F}[\alpha]:\mathbb{F}[\alpha^2]]=1$, giving $\mathbb{F}[\alpha]=\mathbb{F}[\alpha^2]$ by Question 3. ∎</div></div>
+
+<div class="card q"><span class="lbl">Question 5</span>
+Show $\mathbb{Q}[\sqrt2,\sqrt3]=\mathbb{Q}[\sqrt2+\sqrt3]$.
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show solution</button>
+<div class="hintb">Put $\gamma=\sqrt2+\sqrt3$. Compute $\gamma^2$ and $\gamma\sqrt2$.</div>
+<div class="sol">($\supseteq$) $\gamma\in\mathbb{Q}[\sqrt2,\sqrt3]$. ($\subseteq$) $\gamma^2=5+2\sqrt6$, so $\sqrt6=(\gamma^2-5)/2\in\mathbb{Q}[\gamma]$. Also $\gamma\sqrt2=2+\sqrt6$, so $\sqrt2=(2+\sqrt6)/\gamma\in\mathbb{Q}[\gamma]$ ($\mathbb{Q}[\gamma]$ is a field since $\gamma$ is algebraic). Then $\sqrt3=\gamma-\sqrt2\in\mathbb{Q}[\gamma]$. Hence equality. ∎<br>Moreover $(\gamma^2-5)^2=24$ gives $\gamma^4-10\gamma^2+1=0$; since $[\mathbb{Q}[\gamma]:\mathbb{Q}]=4$ (Lecture 2, Question 6), this is the minimal polynomial of $\gamma$. So the field with basis $\{1,\sqrt2,\sqrt3,\sqrt6\}$ is a <b>simple extension</b>.</div></div>
+
+<div class="card q" id="coefficient-isomorphism"><span class="lbl">Question 5A — Irreducibility under a field isomorphism</span>
+<p>Let $\sigma:F\to F'$ be a field isomorphism. For $p(x)=\sum_{j=0}^{n}a_jx^j\in F[x]$, define $p^\sigma(x)=\sum_{j=0}^{n}\sigma(a_j)x^j\in F'[x]$. Prove that if $p$ is irreducible in $F[x]$, then $p^\sigma$ is irreducible in $F'[x]$.</p>
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show solution</button>
+<div class="hintb">If $p^\sigma=uv$ in $F'[x]$, apply $\sigma^{-1}$ to the coefficients of both factors. What happens to the degrees?</div>
+<div class="sol">
+<p>Applying $\sigma$ coefficientwise preserves sums and products and sends $1$ to $1$. The inverse applies $\sigma^{-1}$ coefficientwise, so this gives a ring isomorphism $F[x]\to F'[x]$ sending $x$ to $x$. It preserves degree because a nonzero leading coefficient has nonzero image.</p>
+<p>If $p^\sigma=uv$ with both $u$ and $v$ of positive degree, applying the inverse gives $p=u^{\sigma^{-1}}v^{\sigma^{-1}}$ with both factors still of positive degree. This contradicts irreducibility of $p$. Applying the same argument to $\sigma^{-1}$ gives the converse. ∎</p>
+<p><b>Example.</b> Let $F=F'=\mathbb Q(\sqrt2)$ and let $\sigma$ send $\sqrt2$ to $-\sqrt2$. The quadratic $x^2+\sqrt2$ has no root in the real field $F$, so it is irreducible there. Its coefficientwise image $x^2-\sqrt2$ is therefore also irreducible over $F$.</p>
+<p><b>Connection to Lecture 4.</b> The same coefficient map sends the ideal $(p)$ onto $(p^\sigma)$, giving $F[x]/(p)\cong F'[x]/(p^\sigma)$. This is the step that lets us match a root of $p$ with a root of $p^\sigma$ in the splitting-field proof.</p>
+</div></div>
+
+<h2><span>§3</span> $\mathbb{F}(\alpha)$ — the smallest field containing $\mathbb{F}$ and $\alpha$</h2>
+<div class="card q"><span class="lbl">Question 6</span>
+Let $\mathbb{K}\supseteq\mathbb{F}$ and $\alpha\in\mathbb{K}$. Show that $\mathbb{F}(\alpha)$, the field of fractions of $\mathbb{F}[\alpha]$, is the smallest subfield of $\mathbb{K}$ containing $\mathbb{F}$ and $\alpha$.
+<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">$\mathbb{F}[\alpha]=\{f(\alpha):f\in\mathbb{F}[x]\}$ is a subring of the field $\mathbb{K}$, hence an integral domain. Its field of fractions embeds in $\mathbb{K}$ as $L=\{f(\alpha)g(\alpha)^{-1}:f,g\in\mathbb{F}[x],\ g(\alpha)\ne0\}$, which is closed under $+,\times$, inverses of non-zero elements, and contains $\mathbb{F}$ and $\alpha$: so $L$ is a subfield of $\mathbb{K}$ containing $\mathbb{F}$ and $\alpha$. <b>Smallest:</b> if $M$ is any subfield containing $\mathbb{F}$ and $\alpha$, it is closed under sums and products, so $\mathbb{F}[\alpha]\subseteq M$; being a field, $M$ also contains all quotients $f(\alpha)/g(\alpha)$, so $L\subseteq M$. Thus $L$ is the intersection of all such subfields, which is exactly $\mathbb{F}(\alpha)$. ∎<br>If $\alpha$ is algebraic, $\mathbb{F}[\alpha]$ is already a field, so $\mathbb{F}(\alpha)=\mathbb{F}[\alpha]$; if $\alpha$ is transcendental, $\mathbb{F}(\alpha)\cong\mathbb{F}(x)$.</div></div>
+
+
+<section id="factorization-of-xn-minus-one" aria-labelledby="cyclotomic-heading">
+<h2 id="cyclotomic-heading"><span>§3A</span> Factorization of $x^n-1$ over $\mathbb Q$</h2>
+<div class="card q"><span class="lbl">Question 6A</span>
+<p>Factor $x^n-1$ into monic irreducible polynomials over $\mathbb Q$ for $1\le n\le20$. Which factors recur as $n$ changes? Can you predict exactly when each factor occurs?</p>
+<button class="hint" onclick="hint(this)">Hint</button>
+<div class="hintb">Group the complex roots by their exact multiplicative orders. Which orders can occur among the roots of $x^n-1$?</div>
+</div>
+<div class="card def"><span class="lbl">Cyclotomic polynomials</span>
+<p>Let $\zeta_d=e^{2\pi i/d}$. The primitive $d$th roots of unity are the elements of <b>exact order $d$</b>, namely $\zeta_d^a$ with $1\le a\le d$ and $\gcd(a,d)=1$. Define
+$$\Phi_d(x)=\prod_{\substack{1\le a\le d\\ \gcd(a,d)=1}}(x-\zeta_d^a).$$
+Every root of $x^n-1$ has exact order dividing $n$, and each occurs once, since $nx^{n-1}$ is nonzero at the roots. Grouping the roots by order gives
+$$x^n-1=\prod_{d\mid n}\Phi_d(x).$$
+Starting with $\Phi_1=x-1$, this identity also proves $\Phi_n\in\mathbb Z[x]$ by induction. Divide $x^n-1$ by the product of the $\Phi_d$ for proper divisors $d\mid n$. The divisor is monic with integer coefficients, so long division gives an integer quotient and remainder. The identity over $\mathbb C$ forces the remainder to be zero and the quotient to be $\Phi_n$.</p>
+</div>
+<div class="card"><span class="lbl">Solution table</span>
+<p>All $\Phi_d$ in the factorization column are evaluated at $x$. The next column spells out the factor that appears for the first time in that row. The proofs below show that these are the irreducible factors over $\mathbb Q$.</p>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Factorizations for n from 1 to 20">
+<table class="cyclo-table"><caption>Factorization of $x^n-1$ for $1\le n\le20$</caption>
+<thead><tr><th scope="col">$n$</th><th scope="col">Factorization over $\mathbb Q$</th><th scope="col">New factor $\Phi_n(x)$</th><th scope="col">Degree $\varphi(n)$</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>$\Phi_{1}$</td><td>$x - 1$</td><td>1</td></tr>
+<tr><th scope="row">2</th><td>$\Phi_{1}\Phi_{2}$</td><td>$x + 1$</td><td>1</td></tr>
+<tr><th scope="row">3</th><td>$\Phi_{1}\Phi_{3}$</td><td>$x^{2} + x + 1$</td><td>2</td></tr>
+<tr><th scope="row">4</th><td>$\Phi_{1}\Phi_{2}\Phi_{4}$</td><td>$x^{2} + 1$</td><td>2</td></tr>
+<tr><th scope="row">5</th><td>$\Phi_{1}\Phi_{5}$</td><td>$x^{4} + x^{3} + x^{2} + x + 1$</td><td>4</td></tr>
+<tr><th scope="row">6</th><td>$\Phi_{1}\Phi_{2}\Phi_{3}\Phi_{6}$</td><td>$x^{2} - x + 1$</td><td>2</td></tr>
+<tr><th scope="row">7</th><td>$\Phi_{1}\Phi_{7}$</td><td>$x^{6} + x^{5} + x^{4} + x^{3} + x^{2} + x + 1$</td><td>6</td></tr>
+<tr><th scope="row">8</th><td>$\Phi_{1}\Phi_{2}\Phi_{4}\Phi_{8}$</td><td>$x^{4} + 1$</td><td>4</td></tr>
+<tr><th scope="row">9</th><td>$\Phi_{1}\Phi_{3}\Phi_{9}$</td><td>$x^{6} + x^{3} + 1$</td><td>6</td></tr>
+<tr><th scope="row">10</th><td>$\Phi_{1}\Phi_{2}\Phi_{5}\Phi_{10}$</td><td>$x^{4} - x^{3} + x^{2} - x + 1$</td><td>4</td></tr>
+<tr><th scope="row">11</th><td>$\Phi_{1}\Phi_{11}$</td><td>$x^{10} + x^{9} + x^{8} + x^{7} + x^{6} + x^{5} + x^{4} + x^{3} + x^{2} + x + 1$</td><td>10</td></tr>
+<tr><th scope="row">12</th><td>$\Phi_{1}\Phi_{2}\Phi_{3}\Phi_{4}\Phi_{6}\Phi_{12}$</td><td>$x^{4} - x^{2} + 1$</td><td>4</td></tr>
+<tr><th scope="row">13</th><td>$\Phi_{1}\Phi_{13}$</td><td>$x^{12} + x^{11} + x^{10} + x^{9} + x^{8} + x^{7} + x^{6} + x^{5} + x^{4} + x^{3} + x^{2} + x + 1$</td><td>12</td></tr>
+<tr><th scope="row">14</th><td>$\Phi_{1}\Phi_{2}\Phi_{7}\Phi_{14}$</td><td>$x^{6} - x^{5} + x^{4} - x^{3} + x^{2} - x + 1$</td><td>6</td></tr>
+<tr><th scope="row">15</th><td>$\Phi_{1}\Phi_{3}\Phi_{5}\Phi_{15}$</td><td>$x^{8} - x^{7} + x^{5} - x^{4} + x^{3} - x + 1$</td><td>8</td></tr>
+<tr><th scope="row">16</th><td>$\Phi_{1}\Phi_{2}\Phi_{4}\Phi_{8}\Phi_{16}$</td><td>$x^{8} + 1$</td><td>8</td></tr>
+<tr><th scope="row">17</th><td>$\Phi_{1}\Phi_{17}$</td><td>$x^{16} + x^{15} + x^{14} + x^{13} + x^{12} + x^{11} + x^{10} + x^{9} + x^{8} + x^{7} + x^{6} + x^{5} + x^{4} + x^{3} + x^{2} + x + 1$</td><td>16</td></tr>
+<tr><th scope="row">18</th><td>$\Phi_{1}\Phi_{2}\Phi_{3}\Phi_{6}\Phi_{9}\Phi_{18}$</td><td>$x^{6} - x^{3} + 1$</td><td>6</td></tr>
+<tr><th scope="row">19</th><td>$\Phi_{1}\Phi_{19}$</td><td>$x^{18} + x^{17} + x^{16} + x^{15} + x^{14} + x^{13} + x^{12} + x^{11} + x^{10} + x^{9} + x^{8} + x^{7} + x^{6} + x^{5} + x^{4} + x^{3} + x^{2} + x + 1$</td><td>18</td></tr>
+<tr><th scope="row">20</th><td>$\Phi_{1}\Phi_{2}\Phi_{4}\Phi_{5}\Phi_{10}\Phi_{20}$</td><td>$x^{8} - x^{6} + x^{4} - x^{2} + 1$</td><td>8</td></tr></tbody></table></div>
+<p>For example, the row for $n=6$ gives $(x-1)(x+1)(x^2+x+1)(x^2-x+1)$.</p>
+</div>
+<div class="card"><span class="lbl">Observations</span>
+<ul>
+<li>$\Phi_d$ occurs exactly in the rows whose indices are multiples of $d$. For instance, $\Phi_4=x^2+1$ occurs for $n=4,8,12,16,20$.</li>
+<li>The number of distinct irreducible factors is the number of positive divisors of $n$. There are two factors exactly when $n$ is prime.</li>
+<li>$x-1$ always occurs and $x+1$ occurs exactly when $n$ is even. They are the only possible rational linear factors.</li>
+<li>Since $\deg\Phi_d=\varphi(d)$, comparing degrees gives $\sum_{d\mid n}\varphi(d)=n$. For $n=12$, the degrees are $1,1,2,2,2,4$, which sum to $12$.</li>
+<li>A composite index can give new factors of a familiar shape. For example, $\Phi_9=(x^9-1)/(x^3-1)=x^6+x^3+1$.</li>
+</ul>
+</div>
+<div class="card thm"><span class="lbl">Irreducibility for a prime index</span>
+<p>Let $p$ be prime. The only divisors of $p$ are $1$ and $p$, so
+$$\Phi_p(x)=\frac{x^p-1}{x-1}=1+x+\cdots+x^{p-1}.$$
+Translate by $1$ and use the binomial theorem:
+$$\Phi_p(x+1)=\frac{(x+1)^p-1}{x}=\sum_{k=1}^p\binom pk x^{k-1}.$$
+The leading coefficient is $1$. Every other coefficient is divisible by $p$, since $p\mid\binom pk$ for $1\le k&lt;p$. The constant term is $p$, which is not divisible by $p^2$. Eisenstein’s criterion gives irreducibility of $\Phi_p(x+1)$. The inverse substitution $x\mapsto x-1$ preserves factorizations and degrees, so $\Phi_p(x)$ is irreducible over $\mathbb Q$.</p>
+</div>
+<div class="card thm"><span class="lbl">Irreducibility for general n</span>
+<p><b>Theorem.</b> For every $n\ge1$, $\Phi_n$ is irreducible in $\mathbb Q[x]$. For $n=1$ this follows from $\Phi_1=x-1$.</p>
+<p><b>Step 1. Choose one primitive root.</b> Let $f$ be a monic irreducible factor of $\Phi_n$ over $\mathbb Q$ and let $\alpha$ be a root of $f$. By Gauss’s lemma, monic rational factors of the monic integer polynomial $\Phi_n$ have integer coefficients.</p>
+<p><b>Step 2. Raise it to a prime power of the form $\alpha^q$.</b> Let $q$ be prime with $q\nmid n$. Then $\alpha^q$ still has exact order $n$. Suppose it is a root of a different monic irreducible factor $g$ of $\Phi_n$. Since $g(\alpha^q)=0$, the minimal polynomial $f$ divides $g(x^q)$ over $\mathbb Q$ and, by monic polynomial division, over $\mathbb Z$.</p>
+<p>Reduce modulo $q$, writing bars for reduction. We obtain $\overline f(x)\mid \overline g(x^q)=\overline g(x)^q$. The equality follows from the Frobenius map in $\mathbb F_q$. The monic polynomial $\overline f$ retains its positive degree, so some irreducible factor of $\overline f$ also divides $\overline g$. But $fg\mid x^n-1$ over $\mathbb Z$ by monic division, hence their common factor would occur at least twice in $x^n-1$ over $\mathbb F_q$. This is impossible because $\gcd(x^n-1,nx^{n-1})=1$ in $\mathbb F_q[x]$ when $q\nmid n$. Thus $\alpha^q$ must be a root of $f$.</p>
+<p><b>Step 3. Reach every primitive root.</b> Every primitive $n$th root is $\alpha^a$ for a positive integer $a$ coprime to $n$. Each prime factor of $a$ is coprime to $n$. Apply Step 2 successively to those primes, starting with $\alpha$. Every primitive root is therefore a root of $f$. Since $f$ divides $\Phi_n$ and both are monic, $f=\Phi_n$. ∎</p>
+</div>
+</section>
+
+<h2><span>§4</span> Quick quiz</h2>
+<div class="card q"><span class="lbl">Quiz 1</span>How many fields lie strictly between $\mathbb{Q}$ and $\mathbb{Q}(\sqrt2,\sqrt3)$?
+<div class="opts"><button class="opt" onclick="pick(this,0)">1</button><button class="opt" onclick="pick(this,0)">2</button><button class="opt" onclick="pick(this,1)">3</button></div><div class="fb"></div></div>
+<div class="card q"><span class="lbl">Quiz 2</span>The minimal polynomial of $\sqrt2+\sqrt3$ over $\mathbb{Q}$ is
+<div class="opts"><button class="opt" onclick="pick(this,0)">$x^2-5$</button><button class="opt" onclick="pick(this,1)">$x^4-10x^2+1$</button><button class="opt" onclick="pick(this,0)">$x^4-5x^2+6$</button></div><div class="fb"></div></div>
+<div class="card q"><span class="lbl">Quiz 3</span>If $[\mathbb{F}[\alpha]:\mathbb{F}]=3$, then $\mathbb{F}[\alpha^2]=$
+<div class="opts"><button class="opt" onclick="pick(this,0)">$\mathbb{F}$</button><button class="opt" onclick="pick(this,1)">$\mathbb{F}[\alpha]$</button><button class="opt" onclick="pick(this,0)">depends on $\alpha$</button></div><div class="fb"></div></div>
+<div class="card q"><span class="lbl">Quiz 4</span>When does $\Phi_4(x)=x^2+1$ occur as a factor of $x^n-1$?
+<div class="opts"><button class="opt" onclick="pick(this,0)">For every even $n$</button><button class="opt" onclick="pick(this,1)">Exactly when $4\mid n$</button><button class="opt" onclick="pick(this,0)">Only when $n=4$</button></div><div class="fb"></div></div>
+
+<h2><span>§5</span> SAQ — Short Answer Questions</h2>
+<p class="sub">Answer on paper first, then reveal.</p>
+<div class="card q"><span class="lbl">SAQ 1</span>Let $E$ and $L$ be field extensions of $\mathbb Q$. If $\sigma:E\to L$ is a field homomorphism, prove that $\sigma(r)=r$ for every $r\in\mathbb Q$. Which property of $\sigma$ gives the starting point?<br><button onclick="sol(this)">Answer</button><div class="sol">A field homomorphism sends $1_E$ to $1_L$. Additivity gives $\sigma(m)=m$ for all nonnegative integers $m$, and preservation of additive inverses gives the same for negative integers. For integers $m,n$ with $n\ne0$, applying $\sigma$ to $n(m/n)=m$ gives $n\,\sigma(m/n)=m$. Thus $\sigma(m/n)=m/n$. Hence $\sigma$ fixes the embedded copy of $\mathbb Q$ pointwise.</div></div>
+<div class="card q"><span class="lbl">SAQ 2</span>When is $\mathbb{F}(\alpha)=\mathbb{F}[\alpha]$?<br><button onclick="sol(this)">Answer</button><div class="sol">Exactly when $\alpha$ is algebraic over $\mathbb{F}$.</div></div>
+<div class="card q"><span class="lbl">SAQ 3</span>What is the degree of $\mathbb{Q}(\sqrt2,\sqrt3)$ over $\mathbb{Q}$, and a basis?<br><button onclick="sol(this)">Answer</button><div class="sol">$4$, with basis $\{1,\sqrt2,\sqrt3,\sqrt6\}$.</div></div>
+
+<p><strong>Further reading.</strong> <a href="L7.html">Cyclic Extensions and Kummer Theory</a> develops the role of automorphisms and roots of unity after Lecture 4.</p>
+<nav style="margin-top:34px"><a href="L2.html">← Lecture 2</a><a href="FE.html">☰ Index</a><a href="L4.html">Lecture 4 →</a></nav>
+</div>
+<script>
+var opened=new Set(),done=0;
+function sol(b){var s=b.parentNode.querySelector('.sol');s.classList.toggle('on');b.textContent=s.classList.contains('on')?'Hide':(b.textContent==='Hide'?'Show solution':b.textContent);opened.add(s);document.getElementById('cnt').textContent=opened.size;if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([s]);}
+function hint(b){b.parentNode.querySelector('.hintb').classList.toggle('on');}
+function pick(b,ok){var c=b.closest('.card');if(c.dataset.done)return;c.dataset.done=1;b.classList.add(ok?'right':'wrong');var fb=c.querySelector('.fb');fb.innerHTML=ok?'<span class="g">Correct!</span>':'<span class="o">Not quite — revisit the definition and try again in your head.</span>';if(ok){done++;document.getElementById('qs').textContent=done;document.getElementById('pb').style.width=(done*25)+'%';}}
+</script>
+</body>
+</html>
