@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 · Finite Fields</title>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{color-scheme:dark;background:#0c131a;color:#edf3f8;font:1rem/1.65 system-ui,sans-serif}
+body{margin:0}main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+a{color:#a5eaff}a:focus-visible,summary:focus-visible{outline:2px solid #ffdf83;outline-offset:3px}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.05;margin:1rem 0 .45rem}
+header{border-bottom:1px solid #41566b;padding-bottom:1rem}
+header p{margin:.25rem 0}
+h2{color:#ffdf83;margin-top:2.25rem;line-height:1.25}
+h3{color:#a5eaff;margin:0;font-size:1.15rem}
+article,aside{border:1px solid #3b566a;border-radius:.65rem;padding:clamp(.85rem,3vw,1.35rem);margin:1rem 0;background:#151f29;overflow-wrap:break-word}
+aside{background:#12292c}
+.table-scroll,mjx-container[display="true"]{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.45rem .65rem;border:1px solid #41566b}
+th{background:#20323f;text-align:left}
+summary{cursor:pointer;color:#a5eaff;font-weight:650}
+@media print{:root{color-scheme:light;background:white;color:black}article,aside,th{background:white}h2,h3,a{color:#163d50}}
+</style></head>
+<body><main>
+<nav aria-label="Field Extensions"><a href="FE.html#extra-material"> Extra Material</a><a href="L7.html"> L7 · Kummer Theory</a></nav>
+<header><h1>Lecture 6 · Finite Fields</h1><p>Structure, Properties, and Existence</p><p>A. Satyanarayana Reddy · Shiv Nadar Institution of Eminence</p></header>
+<h2>Outline</h2><ol><li><a href="#part-1">The Number of Elements in a Finite Field</a></li><li><a href="#part-2">Properties of Finite Fields</a></li><li><a href="#part-3">Existence of Finite Fields</a></li><li><a href="#part-4">Alternative Proof: Size of a Finite Field via Cauchy&#x27;s Theorem</a></li><li><a href="#part-5">Irreducible Polynomials over Finite Fields</a></li></ol>
+<section id="part-1"><h2>1. The Number of Elements in a Finite Field</h2><article><h3>Introduction to Part 1</h3><p><strong>Goal</strong></p>
+<p>Prove the fundamental theorem of finite field cardinality:</p>
+<p><strong>Main Theorem</strong></p>
+<p>If <span class="math inline">\(\mathbb F\)</span> is a finite field, then <span class="math inline">\(|\mathbb F| = p^n\)</span> where <span class="math inline">\(p\)</span> is a prime and <span class="math inline">\(n\)</span> is a positive integer.</p>
+<p>The proof is divided into four lemmas.</p>
+</article><article><h3>Lemma 1: Characteristic of a Finite Ring with Unity</h3><p><strong>Characteristic is Finite</strong></p>
+<p>If <span class="math inline">\(R\)</span> is a finite ring with unity, then the characteristic of <span class="math inline">\(R\)</span> is finite.</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>Consider the additive group <span class="math inline">\((R, +)\)</span>. Since <span class="math inline">\(R\)</span> is finite, say <span class="math inline">\(|R| = n\)</span>.</p></li>
+<li><p>In any finite abelian group, the order of every element divides the group order.</p></li>
+<li><p>For the multiplicative identity <span class="math inline">\(1_R \in R\)</span>, we have <span class="math inline">\(n \cdot 1_R = 0\)</span> in additive notation.</p></li>
+<li><p>Hence, the characteristic <span class="math inline">\(\text{char}(R)\)</span> is the smallest positive integer <span class="math inline">\(m\)</span> such that <span class="math inline">\(m \cdot 1_R = 0\)</span>, and <span class="math inline">\(m \leq n\)</span>.</p></li>
+<li><p>Therefore, <span class="math inline">\(\text{char}(R)\)</span> is finite.</p></li>
+</ul>
+</article><article><h3>Lemma 2: Characteristic of a Finite Integral Domain</h3><p><strong>Prime Characteristic</strong></p>
+<p>The characteristic of a finite integral domain is a prime number.</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>Let <span class="math inline">\(D\)</span> be a finite integral domain with unity <span class="math inline">\(1\)</span>.</p></li>
+<li><p>By Lemma 1, <span class="math inline">\(\text{char}(D) = m\)</span> is finite.</p></li>
+<li><p>Suppose <span class="math inline">\(m = ab\)</span> with <span class="math inline">\(1 &lt; a, b &lt; m\)</span>. Then in <span class="math inline">\(D\)</span>: <span class="math display">\[(a \cdot 1)(b \cdot 1) = (ab) \cdot 1 = m \cdot 1 = 0.\]</span></p></li>
+<li><p>Since <span class="math inline">\(D\)</span> has no zero divisors, either <span class="math inline">\(a \cdot 1 = 0\)</span> or <span class="math inline">\(b \cdot 1 = 0\)</span>, contradicting minimality of <span class="math inline">\(m\)</span>.</p></li>
+<li><p>Hence, <span class="math inline">\(m\)</span> must be prime.</p></li>
+</ul>
+</article><article><h3>Corollary: Characteristic of a Finite Field</h3><p><strong>Field Characteristic</strong></p>
+<p>Every finite field <span class="math inline">\(\mathbb F\)</span> has characteristic <span class="math inline">\(p\)</span> for some prime <span class="math inline">\(p\)</span>.</p>
+<p><strong>Why?</strong></p>
+<ul>
+<li><p>A finite field is a finite integral domain.</p></li>
+<li><p>By Lemma 2, its characteristic is prime.</p></li>
+</ul>
+</article><article><h3>Lemma 3: Finite Field as an Extension of <span class="math inline">\(\mathbb{Z}_p\)</span></h3><p><strong>Prime Subfield</strong></p>
+<p>If <span class="math inline">\(\mathbb F\)</span> is a finite field of characteristic <span class="math inline">\(p\)</span>, then <span class="math inline">\(\mathbb F\)</span> is an extension field of <span class="math inline">\(\mathbb{Z}_p\)</span> (the field of integers modulo <span class="math inline">\(p\)</span>).</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>The prime subfield of <span class="math inline">\(\mathbb F\)</span> is the smallest subfield containing <span class="math inline">\(1\)</span>.</p></li>
+<li><p>The map <span class="math inline">\(\varphi: \mathbb{Z} \to \mathbb F\)</span> defined by <span class="math inline">\(\varphi(n) = n \cdot 1_\mathbb F\)</span> has kernel <span class="math inline">\(p\mathbb{Z}\)</span> because <span class="math inline">\(\text{char}(\mathbb F)=p\)</span>.</p></li>
+<li><p>By the First Isomorphism Theorem, <span class="math inline">\(\mathbb{Z}/p\mathbb{Z} \cong \text{Im}(\varphi) \subseteq \mathbb F\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(\mathbb{Z}_p\)</span> is a field and <span class="math inline">\(\mathbb F\)</span> has no zero divisors, this isomorphic copy is a subfield of <span class="math inline">\(\mathbb F\)</span>.</p></li>
+<li><p>Thus, <span class="math inline">\(\mathbb F\)</span> is an extension field of <span class="math inline">\(\mathbb{Z}_p\)</span>.</p></li>
+</ul>
+</article><article><h3>Lemma 4: Cardinality of a Finite Extension</h3><p><strong>Size of Extension</strong></p>
+<p>If <span class="math inline">\(\mathbb F\)</span> is a finite extension of <span class="math inline">\(\mathbb{Z}_p\)</span> of degree <span class="math inline">\(n\)</span> (i.e., <span class="math inline">\([F : \mathbb{Z}_p] = n\)</span>), then <span class="math inline">\(|\mathbb F| = p^n\)</span>.</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p><span class="math inline">\(\mathbb F\)</span> is an <span class="math inline">\(n\)</span>-dimensional vector space over <span class="math inline">\(\mathbb{Z}_p\)</span>.</p></li>
+<li><p>Choose a basis <span class="math inline">\(\{ v_1, v_2, \dots, v_n \}\)</span>.</p></li>
+<li><p>Every element of <span class="math inline">\(\mathbb F\)</span> can be uniquely written as: <span class="math display">\[a_1 v_1 + a_2 v_2 + \cdots + a_n v_n, \quad a_i \in \mathbb{Z}_p.\]</span></p></li>
+<li><p>There are <span class="math inline">\(p\)</span> choices for each coefficient <span class="math inline">\(a_i\)</span>.</p></li>
+<li><p>Total number of elements = <span class="math inline">\(p \times p \times \cdots \times p\)</span> (<span class="math inline">\(n\)</span> times) = <span class="math inline">\(p^n\)</span>.</p></li>
+</ul>
+</article><article><h3>Conclusion of Part 1</h3><p><strong>Main Result</strong></p>
+<p>If <span class="math inline">\(\mathbb F\)</span> is a finite field, then <span class="math inline">\(|\mathbb F| = p^n\)</span> for some prime <span class="math inline">\(p\)</span> and integer <span class="math inline">\(n \ge 1\)</span>.</p>
+<p><strong>Next:</strong> We study properties of such fields.</p>
+</article></section><section id="part-2"><h2>2. Properties of Finite Fields</h2><article><h3>Part 2 Overview</h3><p>We will explore two fundamental structural properties:</p>
+<ol>
+<li><p>The additive group of a finite field.</p></li>
+<li><p>The multiplicative group of a finite field (cyclic!).</p></li>
+</ol>
+</article><article><h3>Additive Group Structure</h3><p><strong>Additive Group is Elementary Abelian</strong></p>
+<p>If <span class="math inline">\(\mathbb F\)</span> is a finite field with <span class="math inline">\(p^n\)</span> elements and characteristic <span class="math inline">\(p\)</span>, then the additive group <span class="math inline">\((\mathbb F, +)\)</span> is isomorphic to an elementary abelian <span class="math inline">\(p\)</span>-group: <span class="math inline">\(( \mathbb{Z}_p )^n\)</span>.</p>
+<p><strong>Reason:</strong></p>
+<ul>
+<li><p><span class="math inline">\(\mathbb F\)</span> is an <span class="math inline">\(n\)</span>-dimensional vector space over <span class="math inline">\(\mathbb{Z}_p\)</span>.</p></li>
+<li><p>As groups, <span class="math inline">\((\mathbb F, +) \cong (\mathbb{Z}_p)^n\)</span> (direct sum of <span class="math inline">\(n\)</span> copies of <span class="math inline">\(\mathbb{Z}_p\)</span>).</p></li>
+<li><p>Every nonzero element has additive order <span class="math inline">\(p\)</span> because <span class="math inline">\(p \cdot a = 0\)</span> for all <span class="math inline">\(a \in \mathbb F\)</span>.</p></li>
+</ul>
+</article><article><h3>Multiplicative Group: Cyclic Theorem</h3><p><strong>Multiplicative Group is Cyclic</strong></p>
+<p>If <span class="math inline">\(\mathbb F\)</span> is a finite field, then the multiplicative group <span class="math inline">\(\mathbb F^\times = \mathbb F \setminus \{0\}\)</span> is cyclic.</p>
+<p>We will prove this via two preparatory lemmas about abelian groups.</p>
+</article><article><h3>Lemma 2: Order LCM Property</h3><p><strong>Existence of Element with LCM Order</strong></p>
+<p>Let <span class="math inline">\(G\)</span> be an abelian group. If <span class="math inline">\(a, b \in G\)</span> with <span class="math inline">\(o(a) = m\)</span> and <span class="math inline">\(o(b) = n\)</span>, then there exists an element <span class="math inline">\(c \in G\)</span> whose order is <span class="math inline">\(\mathrm{lcm}(m, n)\)</span>.</p>
+<p><strong>Proof sketch:</strong></p>
+<ul>
+<li><p>Write <span class="math inline">\(m = \prod p_i^{e_i}\)</span>, <span class="math inline">\(n = \prod p_i^{f_i}\)</span>.</p></li>
+<li><p>Use decomposition into prime powers: find elements whose orders are <span class="math inline">\(p_i^{\max(e_i, f_i)}\)</span>.</p></li>
+<li><p>Multiply them (abelian ensures order is product of prime powers).</p></li>
+<li><p>For a full proof, see Corollary 6.10 from Keith Conrad’s notes.</p></li>
+</ul>
+</article><article><h3>Lemma 3: Maximal Order Divides All Orders</h3><p><strong>Maximal Order</strong></p>
+<p>Let <span class="math inline">\(G\)</span> be a finite abelian group. Define <span class="math display">\[\[m = \max\{ o(g) \mid g \in G \}.\]</span> Then the order of every element of <span class="math inline">\(G\)</span> divides <span class="math inline">\(m\)</span>.</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>Let <span class="math inline">\(h \in G\)</span> with <span class="math inline">\(o(h) = t\)</span>. Suppose <span class="math inline">\(t \nmid m\)</span>.</p></li>
+<li><p>Then there exists a prime <span class="math inline">\(p\)</span> such that <span class="math inline">\(p\)</span>-adic valuation <span class="math inline">\(v_p(t) &gt; v_p(m)\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(g\)</span> be an element with order <span class="math inline">\(m\)</span>. By Lemma 2, there exists an element with order <span class="math inline">\(\mathrm{lcm}(m, t) &gt; m\)</span>, contradicting maximality of <span class="math inline">\(m\)</span>.</p></li>
+<li><p>Hence, <span class="math inline">\(t \mid m\)</span> for all <span class="math inline">\(t\)</span>.</p></li>
+</ul>
+<aside>Here \(G\) is a finite abelian group. The claim is that the order of every element divides the maximum order \(m\).</aside></article><article><h3>Proof of Theorem: <span class="math inline">\(\mathbb F^\times\)</span> is Cyclic</h3><ul>
+<li><p>Let <span class="math inline">\(m = \max\{ o(a) \mid a \in \mathbb F^\times \}\)</span>.</p></li>
+<li><p>By Lemma 3, every element of <span class="math inline">\(\mathbb F^\times\)</span> has order dividing <span class="math inline">\(m\)</span>.</p></li>
+<li><p>Thus, every element satisfies <span class="math inline">\(x^m = 1\)</span> in <span class="math inline">\(\mathbb F^\times\)</span>.</p></li>
+<li><p>The polynomial <span class="math inline">\(X^m - 1\)</span> has at most <span class="math inline">\(m\)</span> roots in a field.</p></li>
+<li><p>But <span class="math inline">\(|\mathbb F^\times| = p^n - 1\)</span>, so <span class="math inline">\(p^n - 1 \le m\)</span>.</p></li>
+<li><p>Also, by definition, <span class="math inline">\(m \le p^n - 1\)</span> (since <span class="math inline">\(m\)</span> is the order of some element).</p></li>
+<li><p>Therefore, <span class="math inline">\(m = p^n - 1\)</span>, and the element achieving this order generates the whole group.</p></li>
+</ul>
+</article><article><h3>Every Element is a Root of <span class="math inline">\(x^{p^n} - x\)</span></h3><p><strong>Polynomial Equation</strong></p>
+<p>Every element <span class="math inline">\(\alpha\)</span> of the finite field <span class="math inline">\(\mathbb{F}_{p^n}\)</span> satisfies: <span class="math display">\[\[\alpha^{p^n} = \alpha.\]</span> Equivalently, <span class="math inline">\(\mathbb{F}_{p^n}\)</span> is exactly the set of roots of <span class="math inline">\(x^{p^n} - x\)</span> in its algebraic closure.</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>If <span class="math inline">\(\alpha = 0\)</span>, trivial.</p></li>
+<li><p>If <span class="math inline">\(\alpha \neq 0\)</span>, then <span class="math inline">\(\alpha \in \mathbb F^\times\)</span>, which is cyclic of order <span class="math inline">\(p^n - 1\)</span>.</p></li>
+<li><p>Hence, <span class="math inline">\(\alpha^{p^n - 1} = 1\)</span>, so <span class="math inline">\(\alpha^{p^n} = \alpha\)</span>.</p></li>
+<li><p>There are exactly <span class="math inline">\(p^n\)</span> elements in <span class="math inline">\(\mathbb{F}_{p^n}\)</span>, and the polynomial <span class="math inline">\(x^{p^n} - x\)</span> has degree <span class="math inline">\(p^n\)</span>, so these are all the roots.</p></li>
+</ul>
+</article></section><section id="part-3"><h2>3. Existence of Finite Fields</h2><article><h3>Existence Theorem</h3><p><strong>Existence</strong></p>
+<p>Let <span class="math inline">\(p\)</span> be a prime and <span class="math inline">\(k\)</span> a positive integer. Then there exists a finite field with exactly <span class="math inline">\(p^k\)</span> elements.</p>
+<p>We denote such a field by <span class="math inline">\(\mathbb{F}_{p^k}\)</span> or <span class="math inline">\(GF(p^k)\)</span> (Galois field).</p>
+</article><article><h3>Construction using Splitting Fields</h3><p><strong>Idea</strong></p>
+<p>Take the polynomial <span class="math inline">\(f(x) = x^{p^k} - x\)</span> over <span class="math inline">\(\mathbb{Z}_p\)</span>.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li><p>Let <span class="math inline">\(E\)</span> be the splitting field of <span class="math inline">\(f(x)\)</span> over <span class="math inline">\(\mathbb{Z}_p\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(S = \{ \alpha \in E \mid \alpha^{p^k} = \alpha \}\)</span>, the set of all roots of <span class="math inline">\(f\)</span>.</p></li>
+<li><p>Show <span class="math inline">\(S\)</span> is a subfield of <span class="math inline">\(E\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\((\alpha \pm \beta)^{p^k} = \alpha^{p^k} \pm \beta^{p^k}\)</span> (Freshman’s Dream in characteristic <span class="math inline">\(p\)</span>).</p></li>
+<li><p><span class="math inline">\((\alpha\beta)^{p^k} = \alpha^{p^k}\beta^{p^k}\)</span>.</p></li>
+<li><p><span class="math inline">\((\alpha^{-1})^{p^k} = (\alpha^{p^k})^{-1}\)</span>.</p></li>
+</ul></li>
+<li><p>Since <span class="math inline">\(f&#39;(x) = -1 \neq 0\)</span>, <span class="math inline">\(f\)</span> has no repeated roots. So <span class="math inline">\(|S| = p^k\)</span>.</p></li>
+<li><p>Thus, <span class="math inline">\(S\)</span> is exactly <span class="math inline">\(\mathbb{F}_{p^k}\)</span>.</p></li>
+</ol>
+<aside><strong>Why the root set is the whole splitting field.</strong> The root set contains \(0\) and \(1\) and hence its subfield contains the prime field. The inverse formula applies to \(\alpha\ne0\). Since \(E\) is generated by all the roots over the prime field, the subfield \(S\) equals \(E\).</aside></article><article><h3>Uniqueness (Brief Note)</h3><p><strong>Uniqueness</strong></p>
+<p>Any two finite fields with the same number of elements are isomorphic.</p>
+<p><strong>Reason:</strong></p>
+<ul>
+<li><p>Both are splitting fields of <span class="math inline">\(x^{p^k} - x\)</span> over <span class="math inline">\(\mathbb{Z}_p\)</span>.</p></li>
+<li><p>Splitting fields are unique up to isomorphism.</p></li>
+</ul>
+</article><article><h3>Summary</h3><p><strong>Key Takeaways</strong></p>
+<ol>
+<li><p>A finite field has <span class="math inline">\(p^n\)</span> elements, <span class="math inline">\(p\)</span> prime.</p></li>
+<li><p>Additive group: <span class="math inline">\((\mathbb{Z}_p)^n\)</span>, multiplicative group: cyclic.</p></li>
+<li><p>Every element satisfies <span class="math inline">\(\alpha^{p^n} = \alpha\)</span>.</p></li>
+<li><p>For every prime <span class="math inline">\(p\)</span> and <span class="math inline">\(n \ge 1\)</span>, there exists exactly one finite field <span class="math inline">\(\mathbb{F}_{p^n}\)</span> (up to isomorphism).</p></li>
+</ol>
+</article></section><section id="part-4"><h2>4. Alternative Proof: Size of a Finite Field via Cauchy&#x27;s Theorem</h2><article><h3>The alternative proof</h3><p><strong>Cauchy’s Theorem Approach</strong></p>
+<p>Let <span class="math inline">\(\mathbb F\)</span> be a finite field with characteristic <span class="math inline">\(p\)</span>. Then <span class="math inline">\(|\mathbb F| = p^n\)</span> for some integer <span class="math inline">\(n \ge 1\)</span>.</p>
+<p><strong>Setup</strong></p>
+<ul>
+<li><p>Let <span class="math inline">\(|\mathbb F| = m\)</span>. The additive group <span class="math inline">\((\mathbb F, +)\)</span> is a finite abelian group of order <span class="math inline">\(m\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(\text{char}(F) = p\)</span>, we have <span class="math inline">\(p \cdot 1_F = 0\)</span>, and <span class="math inline">\(p\)</span> is the smallest positive integer with this property.</p></li>
+<li><p><strong>Goal:</strong> Show that no prime other than <span class="math inline">\(p\)</span> can divide <span class="math inline">\(m\)</span>.</p></li>
+</ul>
+</article><article><h3>Proof Using Cauchy’s Theorem</h3><ol>
+<li><p>Suppose a prime <span class="math inline">\(q \neq p\)</span> divides <span class="math inline">\(m = |\mathbb F|\)</span>.</p></li>
+<li><p>By Cauchy’s Theorem (for finite abelian groups), there exists a nonzero element <span class="math inline">\(x \in \mathbb F\)</span> such that: <span class="math display">\[q \cdot x = 0 \quad \text{(additive notation)}.\]</span> That is, the additive order of <span class="math inline">\(x\)</span> is <span class="math inline">\(q\)</span>.</p></li>
+<li><p>However, because <span class="math inline">\(\text{char}(F) = p\)</span>, we also have: <span class="math inline">\(p \cdot x = 0.\)</span></p></li>
+<li><p>Since <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are distinct primes, they are coprime. By Bézout’s identity, there exist integers <span class="math inline">\(u, v\)</span> such that: <span class="math inline">\(up + vq = 1.\)</span></p></li>
+<li><p>Then: <span class="math display">\[x = 1 \cdot x = (up + vq) \cdot x = u(p \cdot x) + v(q \cdot x) = u \cdot 0 + v \cdot 0 = 0.\]</span></p></li>
+<li><p>This contradicts <span class="math inline">\(x \neq 0\)</span>. Hence, no such prime <span class="math inline">\(q\)</span> exists.</p></li>
+</ol>
+<p>Thus, the only prime divisor of <span class="math inline">\(m\)</span> is <span class="math inline">\(p\)</span>, so <span class="math inline">\(m = p^n\)</span> for some <span class="math inline">\(n \ge 1\)</span>.</p>
+</article><article><h3>Remark on Cauchy’s Theorem</h3><p><strong>Cauchy’s Theorem (for abelian groups)</strong></p>
+<p>If <span class="math inline">\(G\)</span> is a finite abelian group and a prime <span class="math inline">\(q\)</span> divides <span class="math inline">\(|G|\)</span>, then <span class="math inline">\(G\)</span> contains an element of order <span class="math inline">\(q\)</span>.</p>
+</article></section><section id="part-5"><h2>5. Irreducible Polynomials over Finite Fields</h2><article><h3>Quotient construction and the root criterion</h3><p><strong>Motivation</strong></p>
+<p>Finite fields <span class="math inline">\(\mathbb{F}_{p^n}\)</span> can be constructed as quotient rings: <span class="math display">\[\mathbb{F}_{p^n} \cong \mathbb{Z}_p[x] / \langle f(x) \rangle\]</span> where <span class="math inline">\(f(x)\)</span> is an irreducible polynomial of degree <span class="math inline">\(n\)</span> over <span class="math inline">\(\mathbb{Z}_p\)</span>.</p>
+<p><strong>Root Criterion for Degrees 2 and 3</strong></p>
+<p>Let <span class="math inline">\(\mathbb{F}\)</span> be a field and <span class="math inline">\(f(x) \in \mathbb{F}[x]\)</span> with <span class="math inline">\(\deg f = 2\)</span> or <span class="math inline">\(3\)</span>. Then: <span class="math display">\[f(x) \text{ is reducible} \quad \iff \quad f(x) \text{ has a root in } \mathbb{F}.\]</span></p>
+<p><strong>Why?</strong></p>
+<ul>
+<li><p>If <span class="math inline">\(\deg f = 2\)</span> and reducible, it factors as <span class="math inline">\((x-a)(x-b)\)</span>, so <span class="math inline">\(a\)</span> is a root.</p></li>
+<li><p>If <span class="math inline">\(\deg f = 3\)</span> and reducible, it must have a linear factor (since <span class="math inline">\(3 = 1+2\)</span> or <span class="math inline">\(1+1+1\)</span>), hence a root.</p></li>
+<li><p>Conversely, a root gives a linear factor.</p></li>
+</ul>
+<aside>For a general quadratic the real issue is the linear factor: write \(c(x-a)(x-b)\) with \(c\ne0\) if the polynomial is not monic. A root test alone is insufficient in degree four. Over \(\mathbb F_2\), \((x^2+x+1)^2=x^4+x^2+1\) is a reducible quartic with no root.</aside></article><article><h3>Counting Monic Polynomials over <span class="math inline">\(\mathbb{Z}_p\)</span></h3><p><strong>Number of Monic Polynomials</strong></p>
+<p>The number of monic polynomials of degree <span class="math inline">\(n\)</span> over <span class="math inline">\(\mathbb{Z}_p\)</span> is <span class="math inline">\(p^n\)</span>.</p>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>A monic polynomial of degree <span class="math inline">\(n\)</span> has the form: <span class="math display">\[x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0, \quad a_i \in \mathbb{Z}_p.\]</span></p></li>
+<li><p>Each coefficient <span class="math inline">\(a_0, a_1, \dots, a_{n-1}\)</span> can be chosen independently from <span class="math inline">\(p\)</span> elements.</p></li>
+<li><p>Total choices: <span class="math inline">\(p \times p \times \cdots \times p\)</span> (<span class="math inline">\(n\)</span> times) = <span class="math inline">\(p^n\)</span>.</p></li>
+</ul>
+<p><strong>Example.</strong></p>
+<p>Over <span class="math inline">\(\mathbb{Z}_2\)</span>, there are <span class="math inline">\(2^2 = 4\)</span> monic polynomials of degree 2. Over <span class="math inline">\(\mathbb{Z}_3\)</span>, there are <span class="math inline">\(3^2 = 9\)</span> monic polynomials of degree 2.</p>
+</article><article><h3>Irreducible vs Reducible Polynomials over <span class="math inline">\(\mathbb{Z}_2\)</span></h3><p><strong>Table for <span class="math inline">\(p=2\)</span></strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Degree <span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">Total Monic</th>
+<th style="text-align: center;">Irreducible</th>
+<th style="text-align: center;">Reducible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(2^2 = 4\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\(2^3 = 8\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\(2^4 = 16\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verification for degree 2 over <span class="math inline">\(\mathbb{Z}_2\)</span>:</strong></p>
+<ul>
+<li><p>Monic degree 2: <span class="math inline">\(x^2, x^2+1, x^2+x, x^2+x+1\)</span>.</p></li>
+<li><p>Check roots: <span class="math inline">\(f(0), f(1)\)</span>.</p></li>
+<li><p>Only <span class="math inline">\(x^2+x+1\)</span> has no root in <span class="math inline">\(\mathbb{Z}_2\)</span> <span class="math inline">\(\to\)</span> irreducible.</p></li>
+<li><p>Reducible: <span class="math inline">\(x^2 = x\cdot x, x^2+1 = (x+1)^2, x^2+x = x(x+1)\)</span>.</p></li>
+</ul>
+</article><article><h3>Degree 3 Polynomials over <span class="math inline">\(\mathbb{Z}_2\)</span></h3><p><strong>Degree 3 over <span class="math inline">\(\mathbb{Z}_2\)</span></strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Polynomial</th>
+<th style="text-align: center;">Reducible?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x^3\)</span></td>
+<td style="text-align: center;">Yes (root 0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x^3+1\)</span></td>
+<td style="text-align: center;">Yes (<span class="math inline">\(1^3+1=0\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x^3+x\)</span></td>
+<td style="text-align: center;">Yes (root 0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x^3+x+1\)</span></td>
+<td style="text-align: center;"><strong>Irreducible</strong> (no root)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x^3+x^2\)</span></td>
+<td style="text-align: center;">Yes (root 0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x^3+x^2+1\)</span></td>
+<td style="text-align: center;"><strong>Irreducible</strong> (no root)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x^3+x^2+x\)</span></td>
+<td style="text-align: center;">Yes (root 0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x^3+x^2+x+1\)</span></td>
+<td style="text-align: center;">Yes (<span class="math inline">\(1+1+1+1=0\)</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: 8 monic. Irreducible: <span class="math inline">\(x^3+x+1\)</span> and <span class="math inline">\(x^3+x^2+1\)</span> <span class="math inline">\(\to\)</span> 2 irreducible.</p>
+</article><article><h3>Degree 4 Polynomials over <span class="math inline">\(\mathbb{Z}_2\)</span></h3><p><strong>Degree 4 over <span class="math inline">\(\mathbb{Z}_2\)</span> (Summary)</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Type</th>
+<th style="text-align: center;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Total monic</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Irreducible</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Reducible</td>
+<td style="text-align: center;">13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The 3 irreducible quartics over <span class="math inline">\(\mathbb{Z}_2\)</span>:</strong></p>
+<ol>
+<li><p><span class="math inline">\(x^4 + x + 1\)</span></p></li>
+<li><p><span class="math inline">\(x^4 + x^3 + 1\)</span></p></li>
+<li><p><span class="math inline">\(x^4 + x^3 + x^2 + x + 1\)</span></p></li>
+</ol>
+<p><strong>Check:</strong> No roots in <span class="math inline">\(\mathbb{Z}_2\)</span> (since <span class="math inline">\(f(0)=1, f(1)=1\)</span> for all). Also no quadratic factorization (would require product of two irreducible quadratics: <span class="math inline">\(x^2+x+1\)</span> times itself gives <span class="math inline">\(x^4+x^2+1\)</span>, not matching).</p>
+</article><article><h3>Irreducible vs Reducible Polynomials over <span class="math inline">\(\mathbb{Z}_3\)</span></h3><p><strong>Table for <span class="math inline">\(p=3\)</span></strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Degree <span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">Total Monic</th>
+<th style="text-align: center;">Irreducible</th>
+<th style="text-align: center;">Reducible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(3^2 = 9\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\(3^3 = 27\)</span></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\(3^4 = 81\)</span></td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">63</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verification for degree 2 over <span class="math inline">\(\mathbb{Z}_3\)</span>:</strong></p>
+<ul>
+<li><p>Irreducible quadratics: those with no roots in <span class="math inline">\(\{0,1,2\}\)</span>.</p></li>
+<li><p>List: <span class="math inline">\(x^2+1\)</span>, <span class="math inline">\(x^2+x+2\)</span>, <span class="math inline">\(x^2+2x+2\)</span>.</p></li>
+<li><p>Check: <span class="math inline">\(x^2+1\)</span> has no root ( <span class="math inline">\(0^2+1=1\)</span>, <span class="math inline">\(1^2+1=2\)</span>, <span class="math inline">\(2^2+1=2\)</span>).</p></li>
+<li><p>Total 9 monic, 3 irreducible <span class="math inline">\(\to\)</span> 6 reducible.</p></li>
+</ul>
+</article><article><h3>Degree 3 over <span class="math inline">\(\mathbb{Z}_3\)</span></h3><p><strong>Degree 3 over <span class="math inline">\(\mathbb{Z}_3\)</span></strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Type</th>
+<th style="text-align: center;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Total monic</td>
+<td style="text-align: center;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Reducible with linear factor</td>
+<td style="text-align: center;"><span class="math inline">\(3 \times 3^2 = 27\)</span>? No, overcount</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Better:</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Monic cubics with root 0</td>
+<td style="text-align: center;"><span class="math inline">\(3^2 = 9\)</span> (constant term 0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Monic cubics with root 1</td>
+<td style="text-align: center;">fix <span class="math inline">\(f(1)=0\)</span>, count</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Monic cubics with root 2</td>
+<td style="text-align: center;">similarly</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Irreducible count</strong></td>
+<td style="text-align: center;"><strong>8</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>General formula for irreducible monic polynomials of degree <span class="math inline">\(n\)</span> over <span class="math inline">\(\mathbb{F}_q\)</span>: <span class="math display">\[\frac{1}{n} \sum_{d\mid n} \mu(d) q^{n/d}\]</span> For <span class="math inline">\(q=3, n=3\)</span>: <span class="math inline">\(\frac{1}{3}(\mu(1)3^3 + \mu(3)3^1) = \frac{1}{3}(27 - 3) = 8\)</span>.</p>
+</article><article><h3>Degree 4 over <span class="math inline">\(\mathbb{Z}_3\)</span></h3><p><strong>Degree 4 over <span class="math inline">\(\mathbb{Z}_3\)</span></strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Type</th>
+<th style="text-align: center;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Total monic</td>
+<td style="text-align: center;"><span class="math inline">\(3^4 = 81\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Irreducible</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Reducible</td>
+<td style="text-align: center;">63</td>
+</tr>
+</tbody>
+</table></div>
+<p>Using Möbius inversion formula for <span class="math inline">\(q=3, n=4\)</span>: <span class="math display">\[\frac{1}{4}(\mu(1)3^4 + \mu(2)3^2 + \mu(4)3^1) = \frac{1}{4}(81 - 9 + 0) = \frac{72}{4} = 18.\]</span></p>
+<p>Note: <span class="math inline">\(\mu(4)=0\)</span> because 4 is not square-free.</p>
+</article><article><h3>Summary Table for <span class="math inline">\(p=2\)</span> and <span class="math inline">\(p=3\)</span></h3><p><strong>Comparison</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">Total</th>
+<th style="text-align: center;">Irreducible</th>
+<th style="text-align: center;">Reducible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">81</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">63</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Observation</strong></p>
+<p>As <span class="math inline">\(p\)</span> and <span class="math inline">\(n\)</span> increase, the number of irreducible polynomials grows, but they become rarer compared to total monic polynomials.</p>
+<aside><strong>Reading the observation.</strong> For fixed \(q\), the proportion is asymptotic to \(1/n\) as \(n\) grows. For fixed \(n\), as \(q\) grows the proportion tends to \(1/n\). The table does not imply monotone decrease as \(q\) grows.</aside></article><article><h3>Further Reading</h3><ul>
+<li><p>Conrad, K. <em>Orders of elements in abelian groups</em>. <a href="https://kconrad.math.uconn.edu/blurbs/grouptheory/order.pdf" class="uri">https://kconrad.math.uconn.edu/blurbs/grouptheory/order.pdf</a></p></li>
+<li><p>Judson, T. <em>Abstract Algebra: Theory and Applications</em>.</p></li>
+<li><p>Beachy, J. <em>Abstract Algebra</em>.</p></li>
+</ul>
+</article></section>
+<section aria-labelledby="example"><h2 id="example">Worked example · The field with four elements</h2>
+<p>Let \(u\) be the class of \(x\) in \(\mathbb F_2[x]/(x^2+x+1)\). The quadratic has no root in \(\mathbb F_2\), so the quotient is a field. Its elements correspond to two binary coordinates.</p>
+<div class="table-scroll"><table><thead><tr><th>Coordinates \((a,b)\)</th><th>Element \(a+bu\)</th></tr></thead><tbody>
+<tr><td>\((0,0)\)</td><td>\(0\)</td></tr><tr><td>\((1,0)\)</td><td>\(1\)</td></tr><tr><td>\((0,1)\)</td><td>\(u\)</td></tr><tr><td>\((1,1)\)</td><td>\(1+u=u^2\)</td></tr>
+</tbody></table></div><p>Addition is coordinatewise modulo \(2\). For multiplication, use \(u^2=u+1\), so \(u^3=1\) and \(u\) generates the three nonzero elements. All four elements satisfy \(a^4=a\).</p>
+<details><summary>Check your understanding</summary><p>Find the inverse of \(u+1\).</p><details><summary>Solution</summary><p>\(u(u+1)=u^2+u=1\), so the inverse is \(u\).</p></details></details></section>
+<p><a href="FE.html#extra-material">← Extra Material</a></p>
+</main></body></html>

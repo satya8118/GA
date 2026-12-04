@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L7 — Cyclic Extensions and Kummer Theory</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{--cy:#22e5ff;--li:#b6ff3b;--gr:#2bd96b;--ye:#ffe94d;--or:#ff9a2e;--pk:#ff5cc8;--card:#0e0e12;--bd:#26262e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:#000;color:#f2f2f2;font:17px/1.65 Georgia,'Times New Roman',serif}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 70px}
+nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:14px system-ui,sans-serif;margin-bottom:14px}
+nav a{color:var(--cy);text-decoration:none;border:1px solid var(--bd);padding:5px 12px;border-radius:20px}
+nav a:hover{border-color:var(--cy)}
+header{text-align:center;padding:22px 8px 10px}
+.tag{font:13px system-ui,sans-serif;letter-spacing:3px;color:var(--pk);text-transform:uppercase}
+h1{font-size:2.05rem;margin:.2em 0;background:linear-gradient(90deg,var(--pk),var(--ye),var(--li),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.sub{color:#aaa;font-style:italic}
+h2{color:var(--ye);border-bottom:1px dashed var(--bd);padding-bottom:6px;margin-top:2.3em;font-size:1.45rem}
+h2 span{color:var(--pk)}h3{color:var(--cy);margin:1.4em 0 .3em;font-size:1.12rem}
+.card{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--cy);border-radius:10px;padding:12px 16px;margin:14px 0}
+.card.def{border-left-color:var(--li)}.card.thm{border-left-color:var(--or)}.card.q{border-left-color:var(--pk)}.card.ex{border-left-color:var(--ye)}.card.key{border-left-color:var(--pk);background:#14080f}
+.lbl{font:700 12px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--cy)}
+.def .lbl{color:var(--li)}.thm .lbl{color:var(--or)}.q .lbl,.key .lbl{color:var(--pk)}.ex .lbl{color:var(--ye)}
+b{color:var(--li)}.c{color:var(--cy)}.y{color:var(--ye)}.o{color:var(--or)}.p{color:var(--pk)}.g{color:var(--gr)}
+button{font:600 14px system-ui,sans-serif;cursor:pointer;border-radius:8px;border:1px solid var(--gr);background:transparent;color:var(--gr);padding:6px 14px;margin:6px 6px 0 0}
+button:hover{background:var(--gr);color:#000}
+.sol{display:none;margin-top:10px;padding:10px 14px;border:1px solid var(--gr);border-radius:8px;background:#04140a;color:#d8ffe6}
+.sol.cm{border-color:var(--ye);background:#14120a;color:#fff3b0}
+.sol.on{display:block;animation:f .35s}
+@keyframes f{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.hint{border-color:var(--ye);color:var(--ye)}.hint:hover{background:var(--ye)}
+.hintb{display:none;margin-top:8px;color:var(--ye);font-style:italic}.hintb.on{display:block}
+.fb{margin-top:8px;font:14px system-ui,sans-serif;min-height:1em;word-break:break-word}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--bd);padding:5px 9px;text-align:left;vertical-align:top}th{color:var(--cy)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+input[type=number]{width:76px;background:#000;color:var(--ye);border:1px solid var(--ye);border-radius:6px;padding:4px;font-size:16px}
+.score{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;text-align:right;font:13px system-ui,sans-serif;color:var(--ye);background:#000c;padding:4px 0}
+ol.t,ul.t{padding-left:1.2em;margin:.3em 0}ol.t li,ul.t li{margin:.3em 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="FE.html#extra-material">← Extra Material</a><a href="L4.html">Related: Lecture 6 (Finite fields) →</a></nav>
+<div class="score">Boxes opened: <span id="cnt">0</span></div>
+
+<header>
+<div class="tag">Extra material · not a lecture</div>
+<h1>When Is an Extension Cyclic?<br>Kummer Theory from Scratch</h1>
+<div class="sub">Automorphisms, Galois groups, Dedekind's independence of automorphisms, the Lagrange resolvent — and what happens when the base field has no root of unity.</div>
+</header>
+
+<div class="card key"><span class="lbl">The question this article answers</span>
+<b>When is a finite extension $K/F$ cyclic?</b> If $F$ contains a primitive $n$-th root of unity, the answer is clean: <i>$K/F$ (of degree $n$) is cyclic if and only if $K=F(\sqrt[n]{a})$</i> for some $a\in F^\times$ (Kummer). We prove this from scratch. Then we ask the real question: <b>what replaces this when $F$ does <u>not</u> contain a primitive $n$-th root of unity?</b> See §7–§8 and the summary table in §9.</div>
+
+<div class="card"><span class="lbl">Contents</span>
+§1 Automorphisms and Galois groups &nbsp;·&nbsp; §2 The vector space: in what sense are automorphisms "linearly independent"? (Dedekind) &nbsp;·&nbsp; §3 Roots of unity &nbsp;·&nbsp; §4 The Kummer theorem and its proof &nbsp;·&nbsp; §5 Kummer theory over finite fields (explorer) &nbsp;·&nbsp; §6 A resolvent computed by hand &nbsp;·&nbsp; §7 Without $\zeta_n$: what goes wrong &nbsp;·&nbsp; §8 Without $\zeta_n$: what is true &nbsp;·&nbsp; §9 Summary &nbsp;·&nbsp; §10 Questions with comments &nbsp;·&nbsp; §11 Exercises</div>
+
+<h2><span>§1</span> Automorphisms and the Galois group</h2>
+<div class="card def"><span class="lbl">Definitions</span>
+A <b>field automorphism</b> of $K$ is a bijection $\sigma:K\to K$ with $\sigma(x+y)=\sigma(x)+\sigma(y)$, $\sigma(xy)=\sigma(x)\sigma(y)$, $\sigma(1)=1$. If $F\subseteq K$ is a subfield, $\sigma$ <b>fixes $F$</b> if $\sigma(a)=a$ for all $a\in F$. The set
+$$\mathrm{Aut}(K/F)=\{\sigma\ \text{automorphism of }K\text{ fixing }F\}$$
+is a group under composition. Two facts we use all the time:
+<ol class="t"><li><b>$F$-linearity.</b> If $\sigma$ fixes $F$ then $\sigma(ax)=\sigma(a)\sigma(x)=a\sigma(x)$ for $a\in F$: so $\sigma$ is an <b>$F$-linear map</b> $K\to K$.</li>
+<li><b>Roots go to roots.</b> If $f\in F[x]$ and $f(\alpha)=0$ then $f(\sigma(\alpha))=\sigma(f(\alpha))=0$. So $\sigma$ permutes the roots of $f$ lying in $K$.</li></ol></div>
+<div class="card def"><span class="lbl">Galois and cyclic extensions</span>
+A finite extension $K/F$ is <b>Galois</b> if $|\mathrm{Aut}(K/F)|=[K:F]$ (in general $\le$ holds); then $\mathrm{Aut}(K/F)=:\mathrm{Gal}(K/F)$. Equivalently, $K$ is the splitting field of a separable polynomial over $F$. For Galois $K/F$ the <b>fixed field</b> of the whole group is $F$: $\{x\in K:\sigma(x)=x\ \forall\sigma\}=F$. <br>$K/F$ is <b>cyclic</b> if it is Galois and $\mathrm{Gal}(K/F)$ is a cyclic group; if $[K:F]=n$ and $\sigma$ generates the group, then $\mathrm{id},\sigma,\dots,\sigma^{n-1}$ are its $n$ distinct elements and $\sigma^n=\mathrm{id}$.</div>
+
+<div class="card ex"><span class="lbl">Gallery — which Galois groups are cyclic?</span>
+<div class="tbl"><table>
+<tr><th>$K/F$</th><th>$\mathrm{Gal}(K/F)$</th><th>cyclic?</th></tr>
+<tr><td>$\mathbb{Q}(i)/\mathbb{Q}$, $\mathbb{Q}(\sqrt2)/\mathbb{Q}$</td><td>$\mathbb{Z}_2$</td><td>yes</td></tr>
+<tr><td>$\mathbb{Q}(\zeta_7)/\mathbb{Q}$</td><td>$(\mathbb{Z}/7)^*\cong\mathbb{Z}_6$</td><td>yes</td></tr>
+<tr><td>$\mathbb{Q}(\zeta_8)/\mathbb{Q}$, $\mathbb{Q}(\sqrt2,\sqrt3)/\mathbb{Q}$</td><td>$\mathbb{Z}_2\times\mathbb{Z}_2$</td><td>no</td></tr>
+<tr><td>$\mathbb{Q}(\sqrt[3]2,\omega)/\mathbb{Q}$</td><td>$S_3$ (non-abelian)</td><td>no</td></tr>
+<tr><td>$\mathbb{Q}(\sqrt[3]2)/\mathbb{Q}$</td><td>trivial, but <b>not Galois</b></td><td>(not Galois)</td></tr>
+<tr><td>$\mathbb{F}_{p^n}/\mathbb{F}_p$</td><td>$\mathbb{Z}_n$ (generated by $z\mapsto z^p$)</td><td>yes</td></tr>
+<tr><td>$\mathbb{Q}(\zeta_9)^+=\mathbb{Q}(2\cos\frac{2\pi}9)/\mathbb{Q}$</td><td>$\mathbb{Z}_3$</td><td>yes</td></tr>
+</table></div></div>
+
+<div class="card q"><span class="lbl">Explorer — is $\mathrm{Gal}(\mathbb{Q}(\zeta_n)/\mathbb{Q})\cong(\mathbb{Z}/n)^*$ cyclic?</span>
+$n=$ <input type="number" id="gn" min="1" max="500" value="15"> <button onclick="galexp()">Explore</button>
+<div class="fb" id="gfb"></div></div>
+
+<div class="card q"><span class="lbl">Question 1</span>
+If $K=F(\alpha)$ is a simple extension of degree $n$, show an automorphism $\sigma\in\mathrm{Aut}(K/F)$ is determined by $\sigma(\alpha)$, so $|\mathrm{Aut}(K/F)|\le n$.
+<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">Every element of $K$ is $g(\alpha)$ with $g\in F[x]$, and $\sigma(g(\alpha))=g(\sigma(\alpha))$ since $\sigma$ fixes the coefficients. So $\sigma$ is determined by $\sigma(\alpha)$, which must be a root of the minimal polynomial of $\alpha$ (roots go to roots). That polynomial has at most $n$ roots, hence at most $n$ automorphisms.</div></div>
+
+<h2><span>§2</span> Linear independence of automorphisms — which vector space, over which field?</h2>
+<p>The proof of Kummer's theorem uses "Dedekind's theorem: distinct automorphisms are linearly independent". This sentence needs care: <i>linearly independent over what field, inside what vector space?</i></p>
+<div class="card def"><span class="lbl">The vector space</span>
+Let $V=\mathrm{Map}(K,K)$ be the set of <b>all functions</b> $f:K\to K$. It is a vector space over the field $K$ with
+$$(f+g)(x)=f(x)+g(x),\qquad (c\cdot f)(x)=c\,f(x)\quad(c\in K).$$
+Note: the scalar $c\in K$ multiplies the <i>output</i> $f(x)$. The zero vector is the zero function. Each automorphism $\sigma\in\mathrm{Aut}(K/F)$ is a vector in $V$. A relation
+$$c_1\sigma_1+\dots+c_m\sigma_m=0\qquad(c_i\in K)$$
+means: $c_1\sigma_1(x)+\dots+c_m\sigma_m(x)=0$ <b>for every $x\in K$</b>. The $\sigma_i$ are <b>linearly independent over $K$</b> if the only such relation is $c_1=\dots=c_m=0$.</div>
+<div class="card thm"><span class="lbl">Theorem (Dedekind's independence of automorphisms)</span>
+Distinct automorphisms $\sigma_1,\dots,\sigma_m$ of $K$ are linearly independent over $K$.</div>
+<div class="card q"><span class="lbl">Question 2</span>
+Prove Dedekind's theorem.
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show proof</button>
+<div class="hintb">Take a relation with the fewest non-zero coefficients. Multiply by $\sigma_1(y)$, apply it to $yx$, and subtract.</div>
+<div class="sol">Suppose a non-trivial relation exists, and choose one with the <b>fewest</b> non-zero coefficients, say (after renumbering) $c_1\sigma_1+\dots+c_r\sigma_r=0$ with all $c_i\ne0$. If $r=1$: $c_1\sigma_1(1)=c_1=0$, contradiction. So $r\ge2$. Since $\sigma_1\ne\sigma_2$ there is $y\in K$ with $\sigma_1(y)\ne\sigma_2(y)$. For all $x$:
+$$\textstyle\sum c_i\sigma_i(yx)=\sum c_i\sigma_i(y)\sigma_i(x)=0\quad(\ast),\qquad \sigma_1(y)\sum c_i\sigma_i(x)=0\quad(\ast\ast).$$
+Subtract $(\ast\ast)$ from $(\ast)$: $\sum_{i=2}^r c_i\big(\sigma_i(y)-\sigma_1(y)\big)\sigma_i(x)=0$ for all $x$. This relation has fewer non-zero terms (the $\sigma_1$-term cancelled) but its $\sigma_2$-coefficient $c_2(\sigma_2(y)-\sigma_1(y))\ne0$, so it is non-trivial. Contradiction with minimality. ∎</div></div>
+
+<div class="card ex"><span class="lbl">Toy case — $K=\mathbb{Q}(\sqrt2)$, $\sigma_1=\mathrm{id}$, $\sigma_2=$ conjugation</span>
+Suppose $a\,x+b\,\bar x=0$ for all $x\in K$ ($a,b\in K$). Put $x=1$: $a+b=0$. Put $x=\sqrt2$: $a\sqrt2-b\sqrt2=0$, so $a=b$. Together $a=b=0$. <b>The two maps are independent over $K$.</b></div>
+<div class="card q"><span class="lbl">Explorer — try to build a relation</span>
+$a=a_1+a_2\sqrt2$, $b=b_1+b_2\sqrt2$ with $a_1=$ <input type="number" id="a1" value="1"> $a_2=$ <input type="number" id="a2" value="0"> $b_1=$ <input type="number" id="b1" value="-1"> $b_2=$ <input type="number" id="b2" value="0"> <button onclick="ded()">Test $a\,\mathrm{id}+b\,\mathrm{conj}$</button>
+<div class="fb" id="dfb"></div></div>
+
+<div class="card key"><span class="lbl">Comments on the vector space</span>
+<ol class="t">
+<li><b>Over $K$, not $F$.</b> The coefficients in the relation are allowed to be <i>any</i> elements of $K$ — this is what makes Dedekind's theorem strong. (An automorphism is $F$-linear as a map, but the independence is a statement about $K$-linear combinations of <i>functions</i>.)</li>
+<li><b>Dimension count.</b> The $F$-linear maps $K\to K$ form $E=\mathrm{End}_F(K)$, of $F$-dimension $n^2$ where $n=[K:F]$. It is closed under multiplication by $c\in K$ (output scaling), so it is a $K$-subspace of $V$, of $K$-dimension $n^2/n=n$. Since independent vectors number at most the dimension, Dedekind gives $|\mathrm{Aut}(K/F)|\le n=[K:F]$ — a second proof of the bound in §1.</li>
+<li><b>Galois case.</b> If $K/F$ is Galois, the $n$ automorphisms are $n$ independent vectors in the $n$-dimensional space $E$, hence a <b>$K$-basis of $\mathrm{End}_F(K)$</b>. Example: $\{\mathrm{id},\bar{\ }\}$ is a $\mathbb{Q}(\sqrt2)$-basis of $\mathrm{End}_{\mathbb{Q}}(\mathbb{Q}(\sqrt2))$ (a 4-dimensional $\mathbb{Q}$-space).</li>
+<li>In the next sections the operator $L=\mathrm{id}+\zeta^{-1}\sigma+\dots+\zeta^{-(n-1)}\sigma^{n-1}$ is simply a vector of $V$ with coefficients in $F\subseteq K$. Dedekind says $L\ne0$: it does not vanish at <i>every</i> $x$.</li>
+</ol></div>
+
+<h2><span>§3</span> Roots of unity</h2>
+<div class="card def"><span class="lbl">Definition</span>
+$\zeta\in F$ is a <b>primitive $n$-th root of unity</b> if $\zeta^n=1$ and $\zeta^k\ne1$ for $0<k<n$ (its multiplicative order is exactly $n$). A primitive $n$-th root exists in a field of characteristic $p$ only if $p\nmid n$. If $\zeta\in F$ is primitive then $1,\zeta,\dots,\zeta^{n-1}$ are $n$ distinct roots of $x^n-1$, so they are <i>all</i> of its roots.</div>
+<div class="card ex"><span class="lbl">Which fields contain which roots of unity?</span>
+<ul class="t"><li>$\mathbb{Q}$ and $\mathbb{R}$: only $n=1,2$ ($\pm1$). &nbsp; $\mathbb{C}$: every $n$.</li><li>$\mathbb{Q}(i)$: $n\in\{1,2,4\}$. &nbsp; $\mathbb{Q}(\omega)$ ($\omega=e^{2\pi i/3}$): $n\in\{1,2,3,6\}$.</li><li>$\mathbb{F}_p$: $\mathbb{F}_p^\times$ is cyclic of order $p-1$, so it contains a primitive $n$-th root iff $n\mid p-1$. E.g. $\mathbb{F}_7$ has primitive 2nd, 3rd, 6th roots (3 is a primitive 6th root); $\mathbb{F}_7$ has no 4th root of unity.</li><li>$\mathbb{Q}(\zeta_n)$ contains $\zeta_n$ by definition.</li></ul></div>
+<div class="card thm"><span class="lbl">Separability of $x^n-a$</span>
+If $\mathrm{char}F\nmid n$ and $a\ne0$, then $x^n-a$ has $n$ distinct roots in a splitting field: $\gcd(x^n-a,nx^{n-1})=1$. If moreover $\zeta_n\in F$ and $\theta$ is one root, the roots are $\theta,\zeta\theta,\dots,\zeta^{n-1}\theta$ (distinct since $\zeta^i\theta=\zeta^j\theta\Rightarrow\zeta^{i-j}=1$).</div>
+
+<h2><span>§4</span> The Kummer theorem and its proof</h2>
+<div class="card thm"><span class="lbl">Theorem (Kummer)</span>
+Let $F$ contain a primitive $n$-th root of unity $\zeta$ (so $\mathrm{char}F\nmid n$), and let $K/F$ be an extension of degree $n$. Then
+$$K/F\ \text{is cyclic}\iff K=F(\theta)\ \text{with}\ \theta^n=a\ \text{for some}\ a\in F^\times.$$</div>
+<div class="card"><span class="lbl">Flowchart of the proof</span>
+<svg viewBox="0 0 700 300" width="100%" role="img" aria-label="Structure of the Kummer proof">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe94d"/></marker></defs>
+<g font-family="system-ui" text-anchor="middle" font-size="13">
+<rect x="10" y="10" width="300" height="46" rx="12" fill="#0b1a06" stroke="#b6ff3b" stroke-width="2"/><text x="160" y="30" fill="#b6ff3b">(⇐) K = F(θ), θⁿ = a</text><text x="160" y="47" fill="#aaa" font-size="12">roots θζⁱ all in K ⇒ Galois</text>
+<rect x="10" y="80" width="300" height="46" rx="12" fill="#0b1a06" stroke="#b6ff3b" stroke-width="2"/><text x="160" y="100" fill="#b6ff3b">σ(θ) = ζⁱθ</text><text x="160" y="117" fill="#aaa" font-size="12">σ ↦ i is a homomorphism</text>
+<rect x="10" y="150" width="300" height="46" rx="12" fill="#0b1a06" stroke="#b6ff3b" stroke-width="2"/><text x="160" y="170" fill="#b6ff3b">Gal(K/F) ↪ ℤ/n</text><text x="160" y="187" fill="#aaa" font-size="12">⇒ cyclic ∎</text>
+<rect x="390" y="10" width="300" height="46" rx="12" fill="#1a0f04" stroke="#ff9a2e" stroke-width="2"/><text x="540" y="30" fill="#ff9a2e">(⇒) K/F cyclic, generator σ</text><text x="540" y="47" fill="#aaa" font-size="12">operator L = Σ ζ⁻ⁱ σⁱ</text>
+<rect x="390" y="80" width="300" height="46" rx="12" fill="#1a0f04" stroke="#ff9a2e" stroke-width="2"/><text x="540" y="100" fill="#ff9a2e">Dedekind ⇒ L ≠ 0: θ = L(α) ≠ 0</text><text x="540" y="117" fill="#aaa" font-size="12">independence over K</text>
+<rect x="390" y="150" width="300" height="46" rx="12" fill="#1a0f04" stroke="#ff9a2e" stroke-width="2"/><text x="540" y="170" fill="#ff9a2e">σ(θ) = ζθ</text><text x="540" y="187" fill="#aaa" font-size="12">θ is an eigenvector of σ</text>
+<rect x="390" y="220" width="300" height="60" rx="12" fill="#1a0410" stroke="#ff5cc8" stroke-width="2"/><text x="540" y="240" fill="#ff5cc8">n conjugates ζⁱθ ⇒ K = F(θ)</text><text x="540" y="258" fill="#ff5cc8">σ(θⁿ) = θⁿ ⇒ θⁿ ∈ F ∎</text>
+</g>
+<g stroke="#ffe94d" stroke-width="2" fill="none" marker-end="url(#ar)"><line x1="160" y1="56" x2="160" y2="78"/><line x1="160" y1="126" x2="160" y2="148"/><line x1="540" y1="56" x2="540" y2="78"/><line x1="540" y1="126" x2="540" y2="148"/><line x1="540" y1="196" x2="540" y2="218"/></g></svg></div>
+
+<h3>Part 1 (⇐): if $K=F(\theta)$, $\theta^n=a$, then $K/F$ is cyclic</h3>
+<div class="card thm"><span class="lbl">Proof</span>
+<ol class="t">
+<li><b>All roots lie in $K$.</b> The roots of $x^n-a\in F[x]$ are $\zeta^i\theta$ ($0\le i<n$) and $\zeta\in F\subseteq K$.</li>
+<li><b>$K/F$ is Galois.</b> $K=F(\theta)$ is generated by all roots of the separable polynomial $x^n-a$, so $K$ is its splitting field and $K/F$ is Galois, $|\mathrm{Gal}(K/F)|=[K:F]=n$.</li>
+<li><b>Automorphisms are $\theta\mapsto\zeta^i\theta$.</b> Each $\sigma\in\mathrm{Gal}(K/F)$ is determined by $\sigma(\theta)$ (Question 1), and $\sigma(\theta)$ is a root of $x^n-a$ (roots go to roots). So $\sigma(\theta)=\zeta^{i(\sigma)}\theta$ with $i(\sigma)\in\mathbb{Z}/n$.</li>
+<li><b>$\sigma\mapsto i(\sigma)$ is an injective homomorphism into $(\mathbb{Z}/n,+)$.</b> $\sigma\tau(\theta)=\sigma(\zeta^{j}\theta)=\zeta^{j}\sigma(\theta)=\zeta^{i+j}\theta$ — here we used $\sigma(\zeta)=\zeta$ because $\zeta\in F$. Injective because $\sigma$ is determined by $i(\sigma)$.</li>
+<li>A subgroup of the cyclic group $\mathbb{Z}/n$ is cyclic. Hence $\mathrm{Gal}(K/F)$ is cyclic (of order $n$, so in fact $\cong\mathbb{Z}/n$). ∎</li></ol></div>
+
+<h3>Part 2 (⇒): if $K/F$ is cyclic of degree $n$, then $K=F(\sqrt[n]a)$</h3>
+<div class="card thm"><span class="lbl">Proof</span>
+Let $\sigma$ generate $\mathrm{Gal}(K/F)$; so $\mathrm{id},\sigma,\dots,\sigma^{n-1}$ are $n$ <b>distinct</b> automorphisms and $\sigma^n=\mathrm{id}$.
+<ol class="t">
+<li><b>The operator.</b> Define $L=\sum_{i=0}^{n-1}\zeta^{-i}\sigma^i\in V$, i.e. $L(x)=x+\zeta^{-1}\sigma(x)+\dots+\zeta^{-(n-1)}\sigma^{n-1}(x)$. The coefficients $\zeta^{-i}\in F\subseteq K$ are not all zero (the first is $1$).</li>
+<li><b>$L\ne0$ (Dedekind).</b> By §2 the distinct automorphisms $\mathrm{id},\dots,\sigma^{n-1}$ are independent over $K$, so $L$ is not the zero function: there is $\alpha\in K$ with $\theta:=L(\alpha)\ne0$.</li>
+<li><b>$\theta$ is an eigenvector of $\sigma$ for $\zeta$.</b> Since $\sigma$ fixes $\zeta$ and is additive, $\sigma(\theta)=\sum_{i=0}^{n-1}\zeta^{-i}\sigma^{i+1}(\alpha)=\sum_{j=1}^{n}\zeta^{-(j-1)}\sigma^j(\alpha)=\zeta\sum_{j=1}^{n}\zeta^{-j}\sigma^j(\alpha)$. In the last sum the term $j=n$ is $\zeta^{-n}\sigma^n(\alpha)=\alpha$, which equals the $j=0$ term of $\theta$; hence the sum is exactly $\theta$, and
+$$\sigma(\theta)=\zeta\,\theta.$$</li>
+<li><b>$K=F(\theta)$.</b> Then $\sigma^i(\theta)=\zeta^i\theta$, and these $n$ elements are distinct ($\theta\ne0$, $\zeta$ primitive). They are all roots of the minimal polynomial of $\theta$ over $F$ (roots go to roots), so $[F(\theta):F]\ge n=[K:F]$; hence $F(\theta)=K$. (Equivalently: no $\sigma^i$, $0<i<n$, fixes $\theta$, so $\mathrm{Gal}(K/F(\theta))$ is trivial and $F(\theta)=K$ by Galois theory.)</li>
+<li><b>$\theta^n\in F$.</b> $\sigma(\theta^n)=\sigma(\theta)^n=\zeta^n\theta^n=\theta^n$. So $\theta^n$ is fixed by $\sigma$, hence by $\langle\sigma\rangle=\mathrm{Gal}(K/F)$, hence lies in the fixed field $F$. Put $a=\theta^n\in F^\times$. So $K=F(\theta)=F(\sqrt[n]a)$. ∎</li></ol></div>
+
+<div class="card key"><span class="lbl">Comments on the proof</span>
+<ol class="t">
+<li><b>Where $\zeta\in F$ is used</b> (three times): (i) in Part 1 to get <i>all</i> roots of $x^n-a$ inside $F(\theta)$ (Galois); (ii) in Part 1, step 4, to say $\sigma(\zeta^j\theta)=\zeta^j\sigma(\theta)$; (iii) in Part 2, step 3, to pull $\zeta$ out of $\sigma(\,\cdot\,)$ — i.e. the resolvent's coefficients must be fixed by $\sigma$.</li>
+<li><b>Why the degree is exactly the order of $a$.</b> In Part 1, if we do not assume $[K:F]=n$, the same argument shows $F(\theta)/F$ is cyclic of degree $d\mid n$, where $d$ is the order of the class of $a$ in $F^\times/(F^\times)^n$. Example: $a=1$ gives $d=1$.</li>
+<li><b>The resolvent is Hilbert's Theorem 90 in disguise.</b> Hilbert 90 says: if $K/F$ is cyclic with generator $\sigma$ and $N_{K/F}(c)=1$, then $c=\beta/\sigma(\beta)$ for some $\beta\in K^\times$. Here $c=\zeta^{-1}$ has $N(c)=\zeta^{-n}=1$; the element $\beta=\theta$ with $\sigma(\theta)=\zeta\theta$ is exactly what Hilbert 90 produces, and its proof is the same Dedekind argument.</li>
+<li>For $n=2$ the hypothesis holds automatically ($\zeta=-1$, if $\mathrm{char}F\ne2$): <b>every quadratic extension is $F(\sqrt a)$</b>.</li></ol></div>
+
+<h2><span>§5</span> Examples of Kummer extensions</h2>
+<div class="card ex"><span class="lbl">Examples</span>
+<ol class="t">
+<li>$F=\mathbb{Q}(\omega)$, $n=3$: $F(\sqrt[3]2)=\mathbb{Q}(\omega,\sqrt[3]2)$ is cyclic of degree 3 over $\mathbb{Q}(\omega)$ (although over $\mathbb{Q}$ it is $S_3$).</li>
+<li>$F=\mathbb{Q}(i)$, $n=4$: $F(\sqrt[4]2)=\mathbb{Q}(i,\sqrt[4]2)$ is cyclic of degree 4 over $\mathbb{Q}(i)$ ($\sigma(\sqrt[4]2)=i\sqrt[4]2$ has order 4). Over $\mathbb{Q}$ it is $D_4$.</li>
+<li>$F=\mathbb{Q}(\zeta_5)$, $n=5$: $F(\sqrt[5]{a})$ cyclic of degree 5 whenever $a$ is not a fifth power.</li>
+<li>$F=\mathbb{F}_7$, $n=3$ ($\zeta=2$, since $2^3=8\equiv1$): $x^3-2$ is irreducible over $\mathbb{F}_7$ (cubes in $\mathbb{F}_7^*$ are $\{1,6\}$), so $\mathbb{F}_7(\sqrt[3]2)=\mathbb{F}_{343}$ is cyclic of degree 3, generated by Frobenius.</li>
+<li>$F=\mathbb{R}$, $n=2$: $\mathbb{R}(\sqrt{-1})=\mathbb{C}$.</li></ol></div>
+
+<div class="card q"><span class="lbl">Explorer — Kummer extensions of $\mathbb{F}_p$</span>
+Take $p$ prime, $n\mid p-1$ (so $\zeta_n\in\mathbb{F}_p$), $a\in\mathbb{F}_p^\times$. The Frobenius $\theta\mapsto\theta^p$ acts on a root $\theta$ of $x^n-a$ by $\theta^p=\theta\cdot a^{(p-1)/n}$. So it multiplies $\theta$ by the root of unity $g=a^{(p-1)/n}$, and $[\mathbb{F}_p(\theta):\mathbb{F}_p]=\mathrm{ord}(g)$.<br>
+$p=$ <input type="number" id="kp" value="7"> $n=$ <input type="number" id="kn" value="3"> $a=$ <input type="number" id="ka" value="2"> <button onclick="kum()">Compute</button>
+<div class="fb" id="kfb"></div>
+<button onclick="sol(this)">Things to try</button>
+<div class="sol">$(7,3,2)$: degree 3 (cyclic cubic, $\mathbb{F}_{343}$). $(7,3,6)$: degree 1, since $6=3^3$ is a cube. $(13,4,2)$: degree 4. $(13,2,3)$: $\mathbb{F}_{13}(\sqrt3)$, degree 1 since $3=4^2$ is a square mod 13. Observe: the degree is the order of $a$ modulo $n$-th powers.</div></div>
+
+<h2><span>§6</span> A resolvent computed by hand</h2>
+<p>The cyclic cubic $K=\mathbb{Q}(2\cos\frac{2\pi}{9})$ is the splitting field of $x^3-3x+1$, with group $\mathbb{Z}_3$, but $\zeta_3\notin\mathbb{Q}$ so Kummer does not apply over $\mathbb{Q}$. Let us run the Kummer machine over $E=\mathbb{Q}(\omega)$ anyway.</p>
+<div class="card ex"><span class="lbl">Worked example</span>
+Let $\zeta=\zeta_9$, $r_1=\zeta+\zeta^{-1}$, $r_2=\zeta^2+\zeta^{-2}$, $r_3=\zeta^4+\zeta^{-4}$ (the three roots; $\sigma:\zeta\mapsto\zeta^2$ permutes $r_1\to r_2\to r_3\to r_1$). Take $\omega=\zeta^3$ and the resolvent
+$$\theta=r_1+\omega r_2+\omega^2 r_3.$$
+Expand: $\omega r_2=\zeta^5+\zeta$, $\omega^2r_3=\zeta+\zeta^2$, so $\theta=3\zeta+(\zeta^2+\zeta^5+\zeta^8)=3\zeta$ because $\zeta^2(1+\zeta^3+\zeta^6)=0$. Therefore
+$$\theta=3\zeta_9,\qquad \theta^3=27\zeta_9^3=27\omega\in\mathbb{Q}(\omega).$$
+So over $E=\mathbb{Q}(\omega)$: $K E=E(\sqrt[3]{27\omega})=E(\zeta_9)=\mathbb{Q}(\zeta_9)$ — a genuine Kummer extension — and $\sigma(\theta)=\omega^2\theta$ (check numerically below). Also by Vieta ($x^3+px+q$): $\theta\theta'=-3p=9$, $\theta^3+\theta'^3=-27q=-27$, so $\theta^3=27\omega$ is a root of $t^2+27t+729=0$.</div>
+<div class="card q"><span class="lbl">Numerical check</span>
+<button onclick="resolv()">Compute $\theta$, $\theta^3$, $\sigma(\theta)/\theta$</button>
+<div class="fb" id="rfb"></div></div>
+
+<h2><span>§7</span> Without $\zeta_n$: what goes wrong</h2>
+<div class="card key"><span class="lbl">Failure 1 — pure radical does not give cyclic (the example in the statement)</span>
+$\mathbb{Q}(\sqrt[3]2)/\mathbb{Q}$ is generated by a cube root but is <b>not Galois</b>: the other roots $\omega\sqrt[3]2,\omega^2\sqrt[3]2$ are not real. Part 1 breaks at step 1 (the roots $\zeta^i\theta$ are not in $K$ because $\zeta\notin F$). Even when it is Galois it can be non-cyclic: $\mathbb{Q}(\omega,\sqrt[3]2)/\mathbb{Q}$ has group $S_3$.</div>
+<div class="card thm"><span class="lbl">Proposition (pure radicals are almost never Galois)</span>
+Let $\ell$ be a prime, $\mathrm{char}F\ne\ell$, and $x^\ell-a$ irreducible over $F$. If $F(\theta)/F$ ($\theta^\ell=a$) is Galois, then $\zeta_\ell\in F$.</div>
+<div class="card q"><span class="lbl">Question 3</span>Prove the proposition.
+<br><button onclick="sol(this)">Show proof</button>
+<div class="sol">Galois means all roots $\zeta^i\theta$ lie in $F(\theta)$, so the quotient $\zeta=(\zeta\theta)/\theta\in F(\theta)$, for $\zeta$ a primitive $\ell$-th root. Then $F\subseteq F(\zeta)\subseteq F(\theta)$ and $[F(\zeta):F]$ divides $[F(\theta):F]=\ell$. But $\mathrm{Gal}(F(\zeta)/F)$ embeds in $(\mathbb{Z}/\ell)^*$, so $[F(\zeta):F]$ divides $\ell-1$. Thus $[F(\zeta):F]=1$, i.e. $\zeta\in F$. ∎</div></div>
+<div class="card key"><span class="lbl">Failure 2 — cyclic does not give pure radical</span>
+Take $K=\mathbb{Q}(\zeta_7)^+=\mathbb{Q}(2\cos\frac{2\pi}{7})$, root field of $x^3+x^2-2x-1$, a cyclic cubic over $\mathbb{Q}$. If $K=\mathbb{Q}(\sqrt[3]a)$ for some $a$, then ($K$ Galois, $a$ not a cube) the Proposition forces $\omega\in\mathbb{Q}$ — false. So <b>$K$ is cyclic but is not generated by any cube root over $\mathbb{Q}$</b>. The same holds for $\mathbb{Q}(2\cos\frac{2\pi}{9})$ and every cyclic cubic over $\mathbb{Q}$. Hence "cyclic $\iff$ pure radical" is false in <i>both</i> directions without $\zeta_n$.</div>
+
+<h2><span>§8</span> Without $\zeta_n$: what is true</h2>
+<p>The correct statements keep the shape "cyclic $\iff$ generated by a radical-type element" but change the generator or the field. Two cases are completely understood and fully proved below.</p>
+
+<h3>8.1 Prime degree $\ell$ with $\zeta_\ell\notin F$: twisted Kummer theory</h3>
+<div class="card thm"><span class="lbl">Theorem A (cyclic of prime degree, $\ell\nmid\mathrm{char}F$)</span>
+Let $\ell$ be an odd prime (or any prime), $E=F(\zeta_\ell)$, $\Delta=\mathrm{Gal}(E/F)$ (so $d=|\Delta|$ divides $\ell-1$), and let $\chi:\Delta\to(\mathbb{Z}/\ell)^*$ be the cyclotomic character, $\tau(\zeta)=\zeta^{\chi(\tau)}$. For a finite extension $K/F$ of degree $\ell$:
+$$K/F\ \text{cyclic}\iff KE=E(\theta),\ \theta^\ell=a\in E^\times,\ \ a\notin E^{\times\ell},\ \text{and}\ \ \tau(a)\equiv a^{\chi(\tau)}\ (\mathrm{mod}\ E^{\times\ell})\ \ \forall\tau\in\Delta.$$
+In words: after adjoining $\zeta_\ell$ the extension is Kummer, <b>and</b> the Kummer generator $a$ must transform correctly under $\Delta$ (an "eigen-condition mod $\ell$-th powers"). If $\zeta_\ell\in F$ then $\Delta=1$ and the condition is empty: Kummer's theorem.</div>
+<div class="card q"><span class="lbl">Question 4</span>Prove Theorem A.
+<br><button class="hint" onclick="hint(this)">Hint</button><button onclick="sol(this)">Show proof</button>
+<div class="hintb">Since $\ell\nmid d$, $K\cap E=F$. For (⇒) use the Kummer theorem over $E$ and look at how $\tilde\tau\in\mathrm{Gal}(KE/K)$ acts on $\theta$. For (⇐) build $K$ as a fixed field of a complement of $\mathrm{Gal}(L/E)$ using Schur–Zassenhaus.</div>
+<div class="sol"><b>(⇒)</b> $K/F$ cyclic of degree $\ell$ and $d\mid\ell-1$ is coprime to $\ell$, so $K\cap E=F$ (its degree divides both $\ell$ and $d$), $KE/E$ is Galois with group $\cong\mathrm{Gal}(K/F)\cong\mathbb{Z}/\ell$, and $KE/F$ is Galois with $G=\mathrm{Gal}(KE/E)\times\mathrm{Gal}(KE/K)\cong\mathbb{Z}/\ell\times\Delta$ (abelian: both factors normal, intersect trivially). By Kummer over $E$: $KE=E(\theta)$, $\theta^\ell=a$. For $s\in\mathrm{Gal}(KE/E)$ write $s(\theta)=\zeta^{\kappa(s)}\theta$. Let $\tilde\tau\in\mathrm{Gal}(KE/K)$ restrict to $\tau$ on $E$, and $\theta'=\tilde\tau(\theta)$. Since $G$ is abelian, $s\tilde\tau=\tilde\tau s$, so $s(\theta')=\tilde\tau(s\theta)=\tilde\tau(\zeta^{\kappa}\theta)=\zeta^{\chi(\tau)\kappa}\theta'$. Also $s(\theta^{\chi(\tau)})=\zeta^{\chi(\tau)\kappa}\theta^{\chi(\tau)}$ — the same factor. So $\theta'/\theta^{\chi(\tau)}$ is fixed by $\mathrm{Gal}(KE/E)$, i.e. equals some $b\in E^\times$, and $\tau(a)=\theta'^\ell=b^\ell a^{\chi(\tau)}$. ✓ And $a$ is not an $\ell$-th power because $[KE:E]=\ell$.<br>
+<b>(⇐)</b> Let $L=E(\theta)$ with the stated property, $[L:E]=\ell$. The conjugates of $\theta$ over $F$ are roots of $x^\ell-\tau(a)=x^\ell-b_\tau^\ell a^{\chi(\tau)}$, i.e. of the form $\zeta^jb_\tau\theta^{\chi(\tau)}\in L$; so $L$ contains all conjugates and $L/F$ is Galois, with $|G|=\ell d$, $G=\mathrm{Gal}(L/F)$. Let $s\in\mathrm{Gal}(L/E)$ and $\tilde\tau\in G$ lift $\tau$; computing as above, $s\tilde\tau(\theta)=\zeta^{\chi(\tau)\kappa}\tilde\tau\theta=\tilde\tau s(\theta)$ and both agree on $E$ (where $s$ is trivial), so $s\tilde\tau=\tilde\tau s$: $\mathrm{Gal}(L/E)$ is central in $G$. As $\gcd(\ell,d)=1$, Schur–Zassenhaus gives a complement $H\cong\Delta$, and $G\cong\mathbb{Z}/\ell\times H$ is abelian, so $H$ is normal. Put $K=L^H$: Galois over $F$ with group $G/H\cong\mathbb{Z}/\ell$ — cyclic of degree $\ell$, and $KE=L$. ∎</div></div>
+
+<div class="card ex"><span class="lbl">Theorem A in action</span>
+<ol class="t">
+<li><b>A cyclic cubic.</b> $F=\mathbb{Q}$, $\ell=3$, $E=\mathbb{Q}(\omega)$, $\chi(c)=-1$ for complex conjugation $c$. The cubic $K=\mathbb{Q}(2\cos\frac{2\pi}9)$ gave $a=27\omega$ (§6). Check the condition: $c(a)=27\omega^2$ and $a^{\chi(c)}=a^{-1}=\omega^2/27$. Their ratio $27\omega^2/(\omega^2/27)=27^2=9^3$ is a cube ✓. So the condition holds, consistent with $K/\mathbb{Q}$ being cyclic.</li>
+<li><b>A non-cyclic example ($\mathbb{Q}(\sqrt[3]2)$).</b> $E=\mathbb{Q}(\omega)$, $a=2$, $c(2)=2$, and we would need $2\equiv2^{-1}$, i.e. $4$ to be a cube in $E$. If $4=u^3$, $u\in E$, then $\sqrt[3]4\in E$ (up to a root of unity in $E$), putting the cubic field $\mathbb{Q}(\sqrt[3]4)=\mathbb{Q}(\sqrt[3]2)$ inside the quadratic field $E$ — impossible. The condition fails ✓ ($\mathbb{Q}(\sqrt[3]2)$ is not Galois).</li>
+<li><b>Conclusion:</b> the criterion is "$a\in E^\times$ with $a\cdot\tau(a)^{-\chi(\tau)^{-1}}$ an $\ell$-th power", which for $\ell=3$ over $\mathbb{Q}$ reads $a\cdot c(a)\in E^{\times3}$, i.e. $N_{E/\mathbb{Q}}(a)$ is a cube in $E$.</li></ol></div>
+
+<h3>8.2 Characteristic $p$, degree $p$: Artin–Schreier theory</h3>
+<p>If $\mathrm{char}F=p$ there is no primitive $p$-th root of unity ($x^p-1=(x-1)^p$), so Kummer theory is not available for degree $p$; the roots of $x^p-a$ coincide. The replacement is additive.</p>
+<div class="card thm"><span class="lbl">Theorem B (Artin–Schreier)</span>
+Let $\mathrm{char}F=p$ and $[K:F]=p$. Then $K/F$ is cyclic $\iff K=F(\theta)$ with $\theta^p-\theta=a$ for some $a\in F$, $a\ne c^p-c$ for all $c\in F$.</div>
+<div class="card q"><span class="lbl">Question 5</span>Prove Theorem B.
+<br><button onclick="sol(this)">Show proof</button>
+<div class="sol"><b>(⇐)</b> If $\theta^p-\theta=a$ then $(\theta+j)^p-(\theta+j)=a$ for $j\in\mathbb{F}_p$: all $p$ roots $\theta+j$ lie in $F(\theta)$, and $x^p-x-a$ is separable (derivative $-1$). So $F(\theta)/F$ is Galois, and $\sigma(\theta)=\theta+1$ defines an automorphism of order $p$; with $[F(\theta):F]=p$ this generates the whole group: cyclic. The condition $a\ne c^p-c$ says $x^p-x-a$ has no root in $F$ (it is then irreducible).<br>
+<b>(⇒)</b> Let $\sigma$ generate $\mathrm{Gal}(K/F)$ and $T=\sum_{i=0}^{p-1}\sigma^i$ the trace. By Dedekind $T\ne0$, so pick $\beta$ with $T(\beta)=1$. Put $\theta=\sum_{i=0}^{p-1}i\,\sigma^i(\beta)$ (coefficients $i\in\mathbb{F}_p$). Then $\sigma(\theta)=\sum_i i\,\sigma^{i+1}(\beta)=\sum_j(j-1)\sigma^j(\beta)=\theta-T(\beta)=\theta-1$. So $\theta$ has $p$ distinct conjugates $\theta-j$, hence $K=F(\theta)$, and $\sigma(\theta^p-\theta)=(\theta-1)^p-(\theta-1)=\theta^p-\theta$, so $a:=\theta^p-\theta\in F$. (Replace $\theta$ by $-\theta$ to match signs.) ∎</div></div>
+<div class="card ex"><span class="lbl">Examples</span>
+$\mathbb{F}_4=\mathbb{F}_2(\theta)$ with $\theta^2-\theta=\theta^2+\theta=1$ ($a=1$; $c^2+c\in\{0\}$ over $\mathbb{F}_2$). $\mathbb{F}_{27}=\mathbb{F}_3(\theta)$, $\theta^3-\theta=1$ (the polynomial $x^3-x-1$ has no root in $\mathbb{F}_3$). Over $F=\mathbb{F}_p(t)$: $F(\theta)$ with $\theta^p-\theta=t$ is cyclic of degree $p$ — an extension that is <i>not</i> generated by a $p$-th root of anything.</div>
+
+<h3>8.3 General degree $n$</h3>
+<div class="card key"><span class="lbl">Comment — composite $n$, and the general principle</span>
+For general $n$ (prime to $\mathrm{char}F$), a cyclic extension $K/F$ of degree $n$ becomes a Kummer extension after adjoining $\zeta_n$ <i>provided</i> $K\cap F(\zeta_n)=F$ (e.g. $\gcd(n,[F(\zeta_n):F])=1$): then $KE=E(\sqrt[n]a)$, $a\in E$, with the same twisted eigen-condition $\tau(a)\equiv a^{\chi(\tau)}$ mod $n$-th powers. When $K\cap E\ne F$ the situation is more subtle: for example $\mathbb{Q}(\zeta_5)/\mathbb{Q}$ is cyclic of degree 4 but $\mathbb{Q}(\zeta_4)=\mathbb{Q}(i)\not\subseteq$ it, while the quadratic subfield $\mathbb{Q}(\sqrt5)$ is Kummer ($n=2$). The uniform statement is: <b>$K/F$ is cyclic iff it is Galois with cyclic group</b>; radical descriptions exist <i>only after</i> adjoining $\zeta_n$, or in characteristic $p$ via Artin–Schreier (and for $p$-power degree via Witt vectors).</div>
+
+<h2><span>§9</span> Summary — "$K/F$ is cyclic iff ... ?"</h2>
+<div class="card thm"><div class="tbl"><table>
+<tr><th>Situation</th><th>$K/F$ of degree $n$ is cyclic iff</th><th>Proved in</th></tr>
+<tr><td>$\zeta_n\in F$ (so $\mathrm{char}F\nmid n$)</td><td>$K=F(\theta)$, $\theta^n=a\in F^\times$ (Kummer)</td><td>§4</td></tr>
+<tr><td>$n=2$, $\mathrm{char}F\ne2$</td><td>$K=F(\sqrt a)$ (always, since $\zeta_2=-1$)</td><td>§4 comment 4</td></tr>
+<tr><td>$\mathrm{char}F=p$, $n=p$</td><td>$K=F(\theta)$, $\theta^p-\theta=a\in F\setminus\wp(F)$ (Artin–Schreier)</td><td>§8.2</td></tr>
+<tr><td>$n=\ell$ prime, $\mathrm{char}F\ne\ell$, $\zeta_\ell\notin F$</td><td>$KE=E(\theta)$, $\theta^\ell=a\in E$, with $\tau(a)\equiv a^{\chi(\tau)}$ mod $\ell$-th powers, $E=F(\zeta_\ell)$</td><td>§8.1</td></tr>
+<tr><td>general $n$, no $\zeta_n$</td><td>no pure-radical criterion over $F$; use $E=F(\zeta_n)$ (twisted Kummer) or the definition (cyclic Galois group)</td><td>§7, §8.3</td></tr>
+</table></div>
+<p>In every row the engine is the same: <b>find an eigenvector of the generator $\sigma$ using the resolvent $\sum\lambda^{-i}\sigma^i$ and Dedekind's independence</b>; the eigenvalue $\lambda$ must lie in the base field, which is why $\zeta_n$ is needed.</p></div>
+
+<h2><span>§10</span> Questions with comments</h2>
+<div class="card q"><span class="lbl">Question A (the main question)</span>
+$K/F$ is a cyclic extension if and only if what? What if $F$ does not contain a primitive $n$-th root of unity?
+<br><button onclick="sol(this)" class="cm">Show comments</button>
+<div class="sol cm"><b>Comment.</b> By definition: iff it is Galois with cyclic group. The <i>useful</i> equivalent forms depend on the base field. With $\zeta_n\in F$: iff $K=F(\sqrt[n]a)$. Without $\zeta_n$, "$K=F(\sqrt[n]a)$" is neither necessary nor sufficient (§7): $\mathbb{Q}(\sqrt[3]2)$ is not Galois, and the cyclic cubic $\mathbb{Q}(\zeta_7)^+$ is not a pure cube-root field. The right replacement is to pass to $E=F(\zeta_n)$, where the extension is Kummer, together with a compatibility condition under $\mathrm{Gal}(E/F)$ (Theorem A) — or Artin–Schreier in characteristic $p$.</div></div>
+<div class="card q"><span class="lbl">Question B</span>
+Why are the automorphisms $\mathrm{id},\sigma,\dots,\sigma^{n-1}$ independent over $K$ but, say, $1,\sigma(x),\dots$ not "just a basis of $K$ over $F$"?
+<br><button onclick="sol(this)" class="cm">Show comments</button>
+<div class="sol cm"><b>Comment.</b> Two different vector spaces. A <i>basis of $K$ over $F$</i> consists of $n$ <b>elements</b> of $K$ and uses $F$-scalars. The automorphisms are $n$ <b>functions</b> $K\to K$, independent with $K$-scalars (output scaling). If $\{e_1,\dots,e_n\}$ is an $F$-basis of $K$, the matrix $(\sigma_i(e_j))$ is invertible — a reformulation of Dedekind (the "discriminant" of the basis is non-zero for separable extensions).</div></div>
+<div class="card q"><span class="lbl">Question C</span>
+In Part 2, why is $\theta=L(\alpha)$ allowed to be zero for some $\alpha$, and why does that not matter?
+<br><button onclick="sol(this)" class="cm">Show comments</button>
+<div class="sol cm"><b>Comment.</b> $L$ vanishes on a proper $F$-subspace: e.g. $L(1)=\sum\zeta^{-i}=0$ (for $n>1$), and $L(c)=0$ for every $c\in F$. Dedekind only says $L\ne0$ somewhere, and we choose such an $\alpha$. Concretely for $K=\mathbb{Q}(i)$, $\sigma=$ conjugation, $\zeta=-1$: $L(x)=x-\bar x=2i\,\mathrm{Im}x$; choose $\alpha=i$: $\theta=2i\cdot1\cdot$ ... $=2i$, $\theta^2=-4\in\mathbb{Q}$, $K=\mathbb{Q}(\sqrt{-4})$. ✓</div></div>
+<div class="card q"><span class="lbl">Question D</span>
+Does Kummer's theorem need $\mathrm{char}F\nmid n$? What happens for $n=p=\mathrm{char}F$?
+<br><button onclick="sol(this)" class="cm">Show comments</button>
+<div class="sol cm"><b>Comment.</b> Yes: a primitive $n$-th root of unity exists only if $\mathrm{char}F\nmid n$ (otherwise $x^n-1$ has repeated roots). For $n=p$, $x^p-a=(x-a^{1/p})^p$ is inseparable, giving purely inseparable (non-Galois) extensions such as $\mathbb{F}_p(t^{1/p})/\mathbb{F}_p(t)$ — nothing cyclic. Cyclic extensions of degree $p$ come from Artin–Schreier $x^p-x-a$ instead (§8.2).</div></div>
+
+<h2><span>§11</span> Exercises</h2>
+<div class="card q"><span class="lbl">Exercise 1</span>Is $\mathbb{Q}(i,\sqrt[4]2)/\mathbb{Q}(i)$ cyclic? Is $\mathbb{Q}(i,\sqrt[4]2)/\mathbb{Q}$ cyclic?<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">Over $\mathbb{Q}(i)$: $\zeta_4=i\in F$, $n=4$, $K=F(\sqrt[4]2)$ with $[K:F]=4$ ($2$ is not a square in $\mathbb{Q}(i)$), so cyclic by Kummer. Over $\mathbb{Q}$: degree 8, group $D_4$ (non-abelian), not cyclic.</div></div>
+<div class="card q"><span class="lbl">Exercise 2</span>Show $x^4-2$ is irreducible over $\mathbb{F}_{13}$ and $\mathbb{F}_{13}(\sqrt[4]2)=\mathbb{F}_{13^4}$ is cyclic over $\mathbb{F}_{13}$.<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">$n=4\mid12$. $g=2^{12/4}=8$; $8^2=12$, $8^3=5$, $8^4=1$ (mod 13), so $\mathrm{ord}(8)=4$ and $[\mathbb{F}_{13}(\theta):\mathbb{F}_{13}]=4$. Frobenius acts by $\theta\mapsto8\theta$, of order 4: cyclic group $\mathbb{Z}_4$.</div></div>
+<div class="card q"><span class="lbl">Exercise 3</span>Show $\mathbb{Q}(\sqrt[3]2,\omega)/\mathbb{Q}(\omega)$ is cyclic but $\mathbb{Q}(\sqrt[3]2,\omega)/\mathbb{Q}$ is not.<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">First: Kummer with $F=\mathbb{Q}(\omega)\ni\zeta_3$, $a=2$ not a cube. Second: the group is $S_3$ (Lecture 4), non-abelian.</div></div>
+<div class="card q"><span class="lbl">Exercise 4</span>Find a cyclic quartic $K/\mathbb{Q}$ with $\sqrt5$ inside, and explain why it is not $\mathbb{Q}(\sqrt[4]a)$.<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">$K=\mathbb{Q}(\zeta_5)$ is cyclic of degree 4 ($\mathbb{Z}_4$). If $K=\mathbb{Q}(\sqrt[4]a)$ with $x^4-a$ irreducible, then $K$ Galois contains all roots, so contains $i$; but the only quadratic subfield of $\mathbb{Q}(\zeta_5)$ is $\mathbb{Q}(\sqrt5)$ (unique index-2 subgroup of $\mathbb{Z}_4$), and $i\notin\mathbb{Q}(\sqrt5)$. Contradiction.</div></div>
+<div class="card q"><span class="lbl">Exercise 5</span>Show $\mathbb{F}_{p^p}/\mathbb{F}_p$ is generated by a root of $x^p-x-a$ for suitable $a\in\mathbb{F}_p$ (Artin–Schreier).<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">The map $c\mapsto c^p-c$ on $\mathbb{F}_p$ is $c\mapsto0$ (Fermat), so every $a\ne0$ is outside its image; $x^p-x-a$ has no root in $\mathbb{F}_p$, hence is irreducible (Theorem B) and defines the degree-$p$ extension $\mathbb{F}_{p^p}$. Frobenius acts by $\theta\mapsto\theta^p=\theta+a$.</div></div>
+<div class="card q"><span class="lbl">Exercise 6</span>Let $\zeta\in F$ be primitive and $a\in F^\times$. Show $F(\sqrt[n]a)/F$ is cyclic of degree equal to the order of $a$ in $F^\times/(F^\times)^n$.<br><button onclick="sol(this)">Show solution</button>
+<div class="sol">Galois and cyclic by Part 1. If $\theta^n=a$ and $d$ is the least positive integer with $a^d\in(F^\times)^n$, then $\theta^d\cdot b=\xi$... more simply: $F(\theta)$ is the splitting field of $x^n-a$; its degree equals the size of the group of $i$ with $\theta^{i}$... Standard: the map $\mathrm{Gal}\to\mu_n$, $\sigma\mapsto\sigma(\theta)/\theta$ has image the subgroup of order $d'$, with $\theta^{d'}$ ... fixed, hence $\theta^{d'}\in F$, so $a^{d'}=(\theta^{d'})^n$ is an $n$-th power; minimal such $d'$ is the order $d$. So $[F(\theta):F]=d$. (Finite-field check: the Explorer in §5.)</div></div>
+
+<nav style="margin-top:34px"><a href="FE.html#extra-material">← Extra Material</a><a href="L4.html">Related: Lecture 4 →</a></nav>
+</div>
+<script>
+var opened=new Set();
+function sol(b){var s=b.parentNode.querySelector('.sol');if(!b.dataset.t)b.dataset.t=b.textContent;var on=s.classList.toggle('on');b.textContent=on?'Hide':b.dataset.t;opened.add(s);document.getElementById('cnt').textContent=opened.size;if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([s]);}
+function hint(b){b.parentNode.querySelector('.hintb').classList.toggle('on');}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function galexp(){var n=parseInt(document.getElementById('gn').value),f=document.getElementById('gfb');if(!(n>=1&&n<=500)){f.textContent='Enter 1 to 500.';return;}
+ var el=[],mx=0;for(var k=1;k<=n;k++)if(gcd(k,n)===1){var o=1,x=k%n;while(x!==1%n){x=(x*k)%n;o++;}el.push([k,o]);mx=Math.max(mx,o);}
+ var e=el.length,cyc=(mx===e),cnt={};el.forEach(function(p){cnt[p[1]]=(cnt[p[1]]||0)+1;});
+ var d=Object.keys(cnt).map(function(o){return 'order '+o+': '+cnt[o];}).join(' · ');
+ f.innerHTML='[Q(ζ<sub>'+n+'</sub>):Q] = φ('+n+') = <span class="y">'+e+'</span>. Largest element order in (Z/'+n+')* = '+mx+' → <span class="'+(cyc?'g':'o')+'">'+(cyc?'CYCLIC (Q(ζ_'+n+')/Q is a cyclic extension)':'NOT cyclic')+'</span>.<br>Elements by order: '+d+'.'+(n<=40?'<br>Units: '+el.map(function(p){return p[0];}).join(', '):'');}
+function ded(){var a1=+document.getElementById('a1').value,a2=+document.getElementById('a2').value,b1=+document.getElementById('b1').value,b2=+document.getElementById('b2').value,f=document.getElementById('dfb');
+ var r1=a1+b1,s1=a2+b2,r2=2*(a2-b2),s2=a1-b1;
+ var zero=(r1===0&&s1===0&&r2===0&&s2===0);
+ f.innerHTML='T(x) = a·x + b·x̄ is Q-linear, so it is zero iff it vanishes at x = 1 and x = √2.<br>T(1) = a + b = '+r1+' + '+s1+'√2.<br>T(√2) = (a − b)√2 = '+r2+' + '+s2+'√2.<br>'+(zero?'<span class="g">T = 0 requires a = b = 0 — and here a = b = 0 indeed.</span>':'<span class="o">T is NOT the zero map.</span> The only relation is the trivial one: id and conjugation are independent over K.');}
+function pw(b,e,m){var r=1;b%=m;while(e>0){if(e&1)r=(r*b)%m;b=(b*b)%m;e>>=1;}return r;}
+function kum(){var p=parseInt(document.getElementById('kp').value),n=parseInt(document.getElementById('kn').value),a=parseInt(document.getElementById('ka').value),f=document.getElementById('kfb'),ok=p>=2;for(var d=2;d*d<=p;d++)if(p%d===0)ok=false;
+ if(!ok||p>100000){f.textContent='Enter a prime p ≤ 100000.';return;}if(!(n>=1)||(p-1)%n!==0){f.textContent='n must divide p − 1 so that Z_p contains a primitive n-th root of unity.';return;}a=((a%p)+p)%p;if(a===0){f.textContent='a must be non-zero mod p.';return;}
+ var g=pw(a,(p-1)/n,p),o=1,x=g;while(x!==1){x=(x*g)%p;o++;}
+ f.innerHTML='g = a<sup>(p−1)/n</sup> = '+g+' (mod '+p+'), of order <span class="y">'+o+'</span>. So F<sub>p</sub>(<sup>n</sup>√a) = F<sub>p<sup>'+o+'</sup></sub> has degree <span class="y">'+o+'</span> over F<sub>p</sub>; Gal = Z/'+o+', Frobenius: θ ↦ '+g+'·θ. x<sup>'+n+'</sup> − '+a+' factors into <span class="g">'+(n/o)+'</span> irreducible factor(s) of degree '+o+'. '+(o===1?'<br>a is an n-th power in F<sub>p</sub>.':'');}
+function resolv(){var f=document.getElementById('rfb'),t=2*Math.PI;
+ var r=[2*Math.cos(t/9),2*Math.cos(2*t/9),2*Math.cos(4*t/9)];
+ function c(re,im){return {re:re,im:im};}function mul(a,b){return c(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);}function add(a,b){return c(a.re+b.re,a.im+b.im);}
+ var w=c(Math.cos(t/3),Math.sin(t/3)),w2=mul(w,w);
+ var th=add(add(c(r[0],0),mul(w,c(r[1],0))),mul(w2,c(r[2],0)));
+ var s=add(add(c(r[1],0),mul(w,c(r[2],0))),mul(w2,c(r[0],0)));
+ var th3=mul(th,mul(th,th)),q=mul(s,c(th.re/(th.re*th.re+th.im*th.im),-th.im/(th.re*th.re+th.im*th.im)));
+ var fm=function(z){return z.re.toFixed(5)+' + '+z.im.toFixed(5)+'i';};
+ f.innerHTML='r₁, r₂, r₃ = '+r.map(function(x){return x.toFixed(5);}).join(', ')+' (roots of x³ − 3x + 1)<br>θ = r₁ + ωr₂ + ω²r₃ = '+fm(th)+' &nbsp;(= 3ζ₉ = '+fm(c(3*Math.cos(t/9),3*Math.sin(t/9)))+')<br>θ³ = '+fm(th3)+' &nbsp;(= 27ω = '+fm(mul(c(27,0),w))+')<br>σ(θ)/θ = '+fm(q)+' &nbsp;(= ω² = '+fm(w2)+')';}
+</script>
+</body>
+</html>
